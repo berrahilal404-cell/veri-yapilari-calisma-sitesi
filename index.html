@@ -1247,7 +1247,7 @@ public class BinarySearchTree<T extends Comparable>{ @@ BinarySearchTree sınıf
         } @@ if bloğunun sonu.
     } @@ inorder metodunun sonu.
     ## PREORDER DOLAŞMA · preorder() @@ Kök – sol – sağ sırasıyla yazdırır.
-    private void preorder(TNode<T> tempRoot){ @@ Metot başlar. Dışarıdan tempRoot (TNode<T>) alır, bir şey döndürmez (void).
+    private void preorder(TNode<T> tempRoot){ @@ ⚠ EKSİK: Bu metot private ve onu çağıran public preorder() yok. inorder'daki gibi bir public sarmalayıcı olmadan main'den çağrılamaz (aşağıdaki düzeltilmiş kodda eklendi).
         if(tempRoot != null){ @@ Eğer düğüm boş değilse (boş alt ağaçta hiçbir şey yapma):
             System.out.print(tempRoot.value + " "); @@ 1) Kök
             inorder(tempRoot.left); @@ ⚠ HATA: preorder(tempRoot.left) olmalı
@@ -1255,7 +1255,7 @@ public class BinarySearchTree<T extends Comparable>{ @@ BinarySearchTree sınıf
         } @@ if bloğunun sonu.
     } @@ preorder metodunun sonu.
     ## POSTORDER DOLAŞMA · postorder() @@ Sol – sağ – kök sırasıyla yazdırır.
-    private void postorder(TNode<T> tempRoot){ @@ Metot başlar. Dışarıdan tempRoot (TNode<T>) alır, bir şey döndürmez (void).
+    private void postorder(TNode<T> tempRoot){ @@ ⚠ EKSİK: preorder ile aynı sorun: public postorder() yok, dışarıdan çağrılamaz.
         if(tempRoot != null){ @@ Eğer düğüm boş değilse (boş alt ağaçta hiçbir şey yapma):
             inorder(tempRoot.left); @@ ⚠ HATA: postorder(...) olmalı
             inorder(tempRoot.right); @@ ⚠ HATA: postorder(...) olmalı
@@ -1309,6 +1309,7 @@ public class BinarySearchTree<T extends Comparable>{ @@ BinarySearchTree sınıf
 <h3>Düzeltilmiş dolaşmalar + eksik metotlar</h3>
 <script type="text/x-ann" data-t="BinarySearchTree.java (düzeltilmiş + ek)">
 ## PREORDER DOLAŞMA · preorder() @@ Kök – sol – sağ sırasıyla yazdırır.
+public void preorder(){ preorder(root); } @@ Dışarıya açık sarmalayıcı: main'den tree.preorder() diye çağrılır, özel metodu kökle başlatır.
 private void preorder(TNode<T> r){ @@ Metot başlar. Dışarıdan r (TNode<T>) alır, bir şey döndürmez (void).
     if(r != null){ @@ Eğer r boş değilse:
         System.out.print(r.value + " "); @@ Değeri ekrana yazar (alt satıra geçmeden).
@@ -1317,6 +1318,7 @@ private void preorder(TNode<T> r){ @@ Metot başlar. Dışarıdan r (TNode<T>) a
     } @@ if bloğunun sonu.
 } @@ preorder metodunun sonu.
 ## POSTORDER DOLAŞMA · postorder() @@ Sol – sağ – kök sırasıyla yazdırır.
+public void postorder(){ postorder(root); } @@ Dışarıya açık sarmalayıcı: main'den tree.postorder() diye çağrılır.
 private void postorder(TNode<T> r){ @@ Metot başlar. Dışarıdan r (TNode<T>) alır, bir şey döndürmez (void).
     if(r != null){ @@ Eğer r boş değilse:
         postorder(r.left); @@ Önce sol alt ağacı postorder dolaş.
