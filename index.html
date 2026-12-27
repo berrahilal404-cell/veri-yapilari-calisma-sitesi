@@ -1748,6 +1748,8 @@ public static boolean isMaxHeap(int[] a, int n){ @@ a[1..n], a[0] boş.
 
 </div>
 <div class="pane" data-label="2 · Kod ve açıklama">
+<div class="box warn"><b>Sınavda dikkat:</b> Bu kod lab sürümü; <code>isLeaf()</code>, <code>compareTo</code> ve <code>build()</code> sınıfa ait yardımcılar. Sınavda Node sınıfında yalnızca alanlar verilir (<code>value, frequency, left, right</code>) ve “hazır metot yok” denir. O zaman yaprak kontrolünü <code>left == null &amp;&amp; right == null</code> ile yap. Sınav şartlarına göre yazılmış <code>encode</code> ve <code>isValid</code>: <a href="#exams">Çıkmış sorular</a> → Final soruları → Final 2012 S1d ve Final 2014 S3.</div>
+
 <script type="text/x-ann" data-t="Huffman.java">
 class HNode implements Comparable<HNode> { @@ HNode sınıfı tanımlanır.
     String value; float frequency; @@ Final 2012'deki alanlar. İç düğümde value = "*".
@@ -2797,6 +2799,14 @@ public void fixTail(){ @@ Metot başlar. Parametre almaz, bir şey döndürmez (
 <p><b>Soru 2:</b> Listede <code>val</code>'dan küçük olan elemanların sayısını döndürür.</p></details></div>
 </div>
 <div class="pane" data-label="Final soruları">
+<div class="box warn"><b>Kod sorularında şart kontrol listesi</b> (her soruda cevaba başlamadan bak):
+<ol class="steps"><li><b>“Hazır metot yok” diyorsa</b> köşe/düğüm bulmayı kendin yaz (döngüyle gez). Sınıfta olmayan <code>find</code>, <code>isLeaf</code>, <code>size</code> gibi metotları çağırma.</li>
+<li><b>“Dizi veya yardımcı yapı kullanılmayacak” diyorsa</b> dizi, <code>ArrayList</code>, <code>Stack</code> açma; listeyi diziye kopyalama.</li>
+<li><b>“new Node yasak” diyorsa</b> düğümleri taşıma, yalnızca içlerindeki <code>value</code>'ları değiştir.</li>
+<li><b>Liste, ağaç, bağlı çizge</b> verildiyse <code>a[i]</code> yok: <code>next</code>, <code>prev</code>, <code>left</code>, <code>right</code>, <code>nextVertex</code> ile gez. <b>Dizi</b> verildiyse i, j ile indeks kullan.</li>
+<li><b>Verilen alan adlarını aynen kullan:</b> 2012'de <code>Edge.vertexId</code>, 2014'te <code>Edge.vertexLink</code> (hedef köşenin kendisi).</li>
+<li>Soru “hazır metotlar” veriyorsa (<code>findParent</code>, <code>findTheLast</code>, <code>findVertexIndegreeZero</code> …) onları kullan, yeniden yazma.</li></ol></div>
+
 <div class="box warn"><b>Finalde hep çıkanlar:</b> Huffman (ağaç + kod/çöz + metot), heap (özellikler, dizi heap mi, sıralama), çizge metodu (bağlı liste gösterimiyle), AVL'ye ekleme, liste sıralama.</div>
 <div class="q"><h4><span class="tag">Final 2012</span> S1 · Huffman: A .4, B .1, C .2, D .15, E .15 — 35p</h4>
 <details><summary>Çözüm</summary>
@@ -2806,7 +2816,30 @@ public void fixTail(){ @@ Metot başlar. Parametre almaz, bir şey döndürmez (
 <p><b>(b) ABACABAD:</b> 0 100 0 111 0 100 0 101 = <code>0100011101000101</code> (16 bit)</p>
 <p><b>(c) 100010111001010:</b> 100 · 0 · 101 · 110 · 0 · 101 · 0 = <b>BADEADA</b></p>
 <p class="mono" style="font-size:14px">Eşitliklerde farklı seçim farklı ama aynı uzunlukta kodlar verir; sınavda kendi ağacına göre tutarlı olman yeter.</p>
-<p><b>(d)</b> Kod: <a href="#huff">Huffman</a> → Kod sekmesi → <code>encode</code> ve <code>codeOf</code>.</p></details></div>
+<p><b>(d)</b> Sınavda verilen Node alanları: <code>String value, Float frequency, Node left, Node right</code>. Hazır metot yok; yaprak kontrolü alanlarla yapılır.</p>
+<script type="text/x-ann" data-t="Final 2012 S1d · encode (sınav şartlarına göre)">
+## KODLAMA · encode() @@ Sınıfta yalnızca value, frequency, left, right var: isLeaf gibi hazır metot kullanılmadı.
+public String encode(String text) { @@ Kodlanacak metni alır; ağacın kökü sınıftaki root alanında.
+    String sonuc = ""; @@ Kodlar burada birikecek.
+    for (int i = 0; i < text.length(); i++) { @@ Metnin her harfi için...
+        String kod = yolBul(root, text.substring(i, i + 1), ""); @@ ...kökten o harfin yaprağına giden yolu bul (value String olduğu için harfi String aldık).
+        if (kod == null) return null; @@ Harf ağaçta yoksa metin kodlanamaz.
+        sonuc = sonuc + kod; @@ Kodu sonuca ekle.
+    } @@ for sonu.
+    return sonuc; @@ Kodlanmış metin.
+} @@ Metodun sonu.
+## YOL BULMA · yolBul() @@ Özyinelemeli: sola inerken 0, sağa inerken 1 ekle.
+private String yolBul(Node n, String harf, String yol) { @@ yol: köke kadar biriken bitler.
+    if (n == null) return null; @@ Boş dal.
+    if (n.left == null && n.right == null) { @@ İki çocuğu da yoksa yapraktayız (isLeaf yerine alanlarla kontrol).
+        if (n.value.equals(harf)) return yol; @@ Aranan harfse yolu döndür...
+        return null; @@ ...değilse bu yaprak değil.
+    } @@ if sonu.
+    String sol = yolBul(n.left, harf, yol + "0"); @@ Önce sol alt ağaçta ara.
+    if (sol != null) return sol; @@ Bulunduysa döndür.
+    return yolBul(n.right, harf, yol + "1"); @@ Yoksa sağ alt ağaçta ara.
+} @@ ABACABAD → 0100011101000101.
+</script></details></div>
 <div class="q"><h4><span class="tag">Final 2012</span> S2 · Heap özellikleri ve heap sort (findParent, findTheLast verilmiş) — 30p</h4>
 <details><summary>Çözüm</summary>
 <p><b>(a)</b> Tam ikili ağaç olmalı; her düğüm çocuklarından küçük (min-heap) ya da büyük (max-heap) olmalı.</p>
@@ -2848,11 +2881,100 @@ public ArrayList<T> sort(){ @@ Metot başlar. Parametre almaz, ArrayList<T> tipi
 <tr><td>17</td><td>20: −2, 15: +1 LR → 15'te sola, 20'de sağa</td><td>aşağıda</td></tr></table>
 <div class="tree" data-t="23(9(5,17(15,20)),25(24,30))"></div></details></div>
 <div class="q"><h4><span class="tag">Final 2014</span> S1 · Çizge: komşular, düğüm silme, uzunluğu 2 olan yol — 35p</h4>
-<p>Edge'de <code>Vertex vertexLink</code> var. Çözüm: <a href="#graph">Çizge</a> → Kod sekmesi → “Final 2014-S1”.</p></div>
+<p>Edge'de <code>Vertex vertexLink</code> var (hedef köşenin kendisi). Soru <b>“hazır metot yoktur”</b> dediği için köşe bulma döngüsü her metodun içinde yazıldı.</p>
+<details><summary>Çözüm</summary>
+<script type="text/x-ann" data-t="Final 2014 S1 · çizge (sınav şartlarına göre)">
+## KOMŞULAR · neighbors() @@ “Hazır metot yok”: köşeyi bulma döngüsü de cevabın içinde.
+public void neighbors(int id) { @@ graphHead: köşe listesinin başı.
+    Vertex v = graphHead; @@ Baştan başla.
+    while (v != null && v.vertexId != id) v = v.nextVertex; @@ id'si verilen köşeyi bul.
+    if (v == null) return; @@ Yoksa çık.
+    Edge e = v.edgeLink; @@ Çıkan kenarların başı.
+    while (e != null) { @@ Bütün kenarları gez...
+        System.out.print(e.vertexLink.vertexId + " "); @@ ...kenarın gittiği köşenin id'sini yaz (vertexLink köşenin kendisi).
+        e = e.nextEdge; @@ Sonraki kenar.
+    } @@ while sonu.
+    System.out.println(); @@ Satır sonu.
+} @@ Metodun sonu.
+## KÖŞE SİLME · deleteVertex() @@ Köşeyi listeden çıkar, ona giden bütün kenarları da sil.
+public void deleteVertex(int id) { @@ Silinecek köşenin id'si.
+    Vertex target = graphHead, prev = null; @@ prev: bir önceki köşe (listeden koparmak için gerekli).
+    while (target != null && target.vertexId != id) { prev = target; target = target.nextVertex; } @@ Köşeyi bul, öncekini de tut.
+    if (target == null) return; @@ Böyle bir köşe yok.
+    if (prev == null) graphHead = target.nextVertex; @@ Silinen ilk köşeyse baş bir sonrakine kayar.
+    else prev.nextVertex = target.nextVertex; @@ Değilse öncekini sonrakine bağla.
+    Vertex v = graphHead; @@ Şimdi kalan bütün köşelerde target'a giden kenarları sil.
+    while (v != null) { @@ Her köşe için...
+        while (v.edgeLink != null && v.edgeLink.vertexLink == target) @@ ...kenar listesinin başı target'a gidiyorsa...
+            v.edgeLink = v.edgeLink.nextEdge; @@ ...baştan sil (art arda birden fazla olabilir).
+        Edge e = v.edgeLink; @@ Listenin geri kalanı.
+        while (e != null && e.nextEdge != null) { @@ Bir sonraki kenara bakarak gez (silmek için öncekinde durmalıyız).
+            if (e.nextEdge.vertexLink == target) e.nextEdge = e.nextEdge.nextEdge; @@ Sonraki target'a gidiyorsa atla.
+            else e = e.nextEdge; @@ Değilse ilerle.
+        } @@ İç while sonu.
+        v = v.nextVertex; @@ Sonraki köşe.
+    } @@ Dış while sonu.
+} @@ Metodun sonu.
+## UZUNLUĞU 2 OLAN YOL · pathOfLength2() @@ a → x → b: a'nın her komşusu x'in komşularında b var mı?
+public boolean pathOfLength2(int a, int b) { @@ İki köşenin id'si.
+    Vertex va = graphHead; @@ a'yı bul.
+    while (va != null && va.vertexId != a) va = va.nextVertex; @@ Döngüyle ara (hazır find yok).
+    if (va == null) return false; @@ a yoksa yol da yok.
+    Edge e1 = va.edgeLink; @@ a'dan çıkan kenarlar: a → x.
+    while (e1 != null) { @@ Her x için...
+        Edge e2 = e1.vertexLink.edgeLink; @@ ...x'ten çıkan kenarlar: x → ?
+        while (e2 != null) { @@ x'in her kenarı için...
+            if (e2.vertexLink.vertexId == b) return true; @@ ...b'ye gidiyorsa a → x → b yolu var.
+            e2 = e2.nextEdge; @@ Sonraki kenar.
+        } @@ İç while sonu.
+        e1 = e1.nextEdge; @@ Sonraki x.
+    } @@ Dış while sonu.
+    return false; @@ Hiçbir x üzerinden b'ye gidilemedi.
+} @@ Metodun sonu.
+</script>
+</details></div>
 <div class="q"><h4><span class="tag">Final 2014</span> S2 · Çift bağlı listede insertion sort (yeni düğüm/dizi yok) — 25p</h4>
-<p>Çözüm: <a href="#dlist">Çift bağlı liste</a> → Kod sekmesi → <code>insertionSort</code>.</p></div>
+<p>Şartlar: dizi ya da yardımcı yapı yok, <code>new Node</code> yok. Liste olduğu için <code>a[i]</code> yerine <code>next</code> / <code>prev</code> ile geziliyor.</p>
+<details><summary>Çözüm</summary>
+<script type="text/x-ann" data-t="Final 2014 S2 · insertionSort (sınav şartlarına göre)">
+## ARAYA SOKARAK SIRALAMA · insertionSort() @@ Dizi yok, yardımcı yapı yok, new Node yok: yalnızca value'lar kaydırılıyor.
+public void insertionSort() { @@ head: listenin başı.
+    if (head == null) return; @@ Boş liste.
+    DNode cur = head.next; @@ cur: sıradaki düğüm (dizideki i). İlk düğüm tek başına sıralı.
+    while (cur != null) { @@ Listenin sonuna kadar.
+        int key = cur.value; @@ Yerleştirilecek değer (tek bir değişken; yardımcı yapı sayılmaz).
+        DNode p = cur.prev; @@ p: geriye doğru gezen düğüm (dizideki j = i − 1).
+        while (p != null && p.value > key) { @@ Başa gelmediysek ve p'deki değer büyükse...
+            p.next.value = p.value; @@ ...değeri bir sağa kaydır (a[j+1] = a[j]).
+            p = p.prev; @@ Bir sola geç (j--).
+        } @@ Kaydırma bitti.
+        if (p == null) head.value = key; @@ En başa kadar geldiysek değer en başa yazılır.
+        else p.next.value = key; @@ Değilse p'nin hemen sağına (a[j+1] = key).
+        cur = cur.next; @@ Sonraki düğüm (i++).
+    } @@ while sonu.
+} @@ Düğümlerin bağları hiç değişmedi; sadece içlerindeki sayılar yer değiştirdi.
+</script>
+</details></div>
 <div class="q"><h4><span class="tag">Final 2014</span> S3 · Huffman ağacıyla bir kodun doğruluğunu kontrol et — 20p</h4>
-<p>Çözüm: <a href="#huff">Huffman</a> → Kod sekmesi → <code>isValid</code>. Bit bit ağaçta yürü; null çocuğa düşersen ya da sonda kökte değilsen kod hatalı.</p></div>
+<p>Bit bit ağaçta yürü; null çocuğa düşersen ya da sonda kökte değilsen kod hatalı. Hazır metot verilmediği için yaprak kontrolü <code>left == null &amp;&amp; right == null</code> ile yapılır.</p>
+<details><summary>Çözüm</summary>
+<script type="text/x-ann" data-t="Final 2014 S3 · kod geçerli mi (sınav şartlarına göre)">
+## KOD GEÇERLİ Mİ? · isValid() @@ Bit bit ağaçta yürü; yaprakta köke dön; sonda kökte olmalısın.
+public boolean isValid(String kod) { @@ Örneğin "11010101".
+    if (root == null) return false; @@ Ağaç yoksa hiçbir kod geçerli değil.
+    Node cur = root; @@ Kökten başla.
+    for (int i = 0; i < kod.length(); i++) { @@ Her bit için...
+        char b = kod.charAt(i); @@ ...biti al.
+        if (b == '0') cur = cur.left; @@ 0 → sola.
+        else if (b == '1') cur = cur.right; @@ 1 → sağa.
+        else return false; @@ 0 ya da 1 dışında karakter varsa geçersiz.
+        if (cur == null) return false; @@ Gidilecek dal yok: böyle bir kod yok.
+        if (cur.left == null && cur.right == null) cur = root; @@ Yaprağa geldik: bir harf tamam, köke dön (isLeaf yok, alanlarla kontrol).
+    } @@ for sonu.
+    return cur == root; @@ Kökte değilsek son harf yarım kaldı.
+} @@ Metodun sonu.
+</script>
+</details></div>
 <div class="q"><h4><span class="tag">Final 2014</span> S4 · Heap — 20p</h4>
 <p>(a) <code>_ 9 8 7 5 2 1 6 5 3 1</code> heap mi? (b) Diziyi kontrol eden metot. (c) <code>1 8 6 5 3 7 4</code> için heapify.</p>
 <details><summary>Çözüm</summary>
