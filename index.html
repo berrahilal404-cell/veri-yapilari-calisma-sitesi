@@ -2461,6 +2461,124 @@ public static int kruskal(int n, int[][] edges){ @@ edges[i] = {ağırlık, u, v
 </div>
 <div class="pane" data-label="2 · Kod ve açıklama">
 <p>Seçmeli, kabarcık ve eklemeli kodları slayttaki Java kodudur (kabarcığa slayttaki “geliştirme” eklendi). Shell, birleştirmeli, hızlı ve taban için slaytta yalnız sözde kod var; aşağıdakiler onların Java hâli.</p>
+<h3>Bağlı liste sürümleri (next / prev)</h3>
+<div class="box warn">Soru <code>head</code> / <code>DNode</code> veriyorsa bu sürümleri yaz. Hepsi sınav şartlarına uyuyor: <b>dizi yok, yardımcı yapı yok, <code>new Node</code> yok</b>. Seçmeli, kabarcık, eklemeli ve hızlı sıralama düğümlerin yerini değiştirmez, sadece içlerindeki <code>value</code>'ları değiştirir. Birleştirmeli sıralama ise düğümlerin bağlarını (<code>next</code> / <code>prev</code>) yeniden kurar. Hepsi Java'da derlenip binlerce rastgele listeyle test edildi.</div>
+<script type="text/x-ann" data-t="Bağlı liste · seçmeli sıralama">
+## SEÇMELİ SIRALAMA · selectionSort() @@ i: sırasız kısmın başı; j ile en küçüğü ara, i ile değerlerini takas et.
+public void selectionSort() { @@ head: listenin başı.
+    DNode<T> i = head; @@ i düğümü (dizideki i = 0).
+    while (i != null) { @@ Listenin sonuna kadar.
+        DNode<T> min = i; @@ Şimdilik en küçük i'deki.
+        DNode<T> j = i.next; @@ j, i'nin sağından başlar (dizideki j = i + 1).
+        while (j != null) { @@ Sırasız kısmı tara.
+            if (j.value.compareTo(min.value) < 0) min = j; @@ Daha küçüğü varsa onun düğümünü tut.
+            j = j.next; @@ j++.
+        } @@ İç döngü sonu.
+        T temp = i.value; i.value = min.value; min.value = temp; @@ Değerleri takas et (düğümler yerinde kalır).
+        i = i.next; @@ i++.
+    } @@ Dış döngü sonu.
+} @@ Metodun sonu.
+</script><script type="text/x-ann" data-t="Bağlı liste · kabarcık sıralama">
+## KABARCIK SIRALAMA · bubbleSort() @@ Komşu iki düğümün değerlerini karşılaştır; büyüğü sağa taşı.
+public void bubbleSort() { @@ head: listenin başı.
+    if (head == null) return; @@ Boş liste.
+    DNode<T> son = null; @@ son: sıralı kısmın ilk düğümü; her geçişte bir sola gelir (dizideki n − i).
+    boolean degisti = true; @@ Geçişte takas oldu mu?
+    while (degisti) { @@ Takas olduğu sürece yeni geçiş.
+        degisti = false; @@ Bu geçiş için sıfırla.
+        DNode<T> cur = head; @@ Baştan başla (dizideki j = 0).
+        while (cur.next != son) { @@ Sıralı kısma gelene kadar.
+            if (cur.value.compareTo(cur.next.value) > 0) { @@ Komşular yanlış sıradaysa...
+                T temp = cur.value; cur.value = cur.next.value; cur.next.value = temp; @@ ...değerlerini takas et.
+                degisti = true; @@ Bu geçişte takas oldu.
+            } @@ if sonu.
+            cur = cur.next; @@ j++.
+        } @@ Geçiş bitti: en büyük değer cur'a yerleşti.
+        son = cur; @@ Sıralı kısım bir düğüm büyüdü.
+    } @@ Hiç takas olmadıysa liste sıralı.
+} @@ Metodun sonu.
+</script><script type="text/x-ann" data-t="Bağlı liste · eklemeli sıralama">
+## EKLEMELİ SIRALAMA · insertionSort() @@ i: sıradaki düğüm; j geriye doğru gezer, büyük değerleri bir sağa kaydırır.
+public void insertionSort() { @@ head: listenin başı.
+    if (head == null) return; @@ Boş liste.
+    DNode<T> i = head.next; @@ İkinci düğümden başla (dizideki i = 1).
+    while (i != null) { @@ Listenin sonuna kadar.
+        T key = i.value; @@ Yerleştirilecek değer.
+        DNode<T> j = i.prev; @@ j = i − 1.
+        while (j != null && j.value.compareTo(key) > 0) { @@ Başa gelmediysek ve j'deki değer büyükse...
+            j.next.value = j.value; @@ ...bir sağa kaydır (a[j+1] = a[j]).
+            j = j.prev; @@ j--.
+        } @@ Kaydırma bitti.
+        if (j == null) head.value = key; @@ En başa kadar geldiysek başa yaz.
+        else j.next.value = key; @@ Değilse j'nin sağına yaz (a[j+1] = key).
+        i = i.next; @@ i++.
+    } @@ Dış döngü sonu.
+} @@ Final 2014 S2'nin cevabı bu.
+</script><script type="text/x-ann" data-t="Bağlı liste · birleştirmeli sıralama">
+## BİRLEŞTİRMELİ SIRALAMA · mergeSort() @@ Listeyi ortadan ikiye kes, iki yarıyı sırala, birleştir.
+public void mergeSort() { head = mergeSort(head); } @@ Dışarıdan çağrılan metot; yeni başı head'e yazar.
+private DNode<T> mergeSort(DNode<T> bas) { @@ bas: sıralanacak parçanın ilk düğümü; sıralı parçanın başını döndürür.
+    if (bas == null || bas.next == null) return bas; @@ 0 ya da 1 düğüm zaten sıralı.
+    DNode<T> yavas = bas, hizli = bas.next; @@ Ortayı bulmak için: yavaş 1, hızlı 2 adım gider.
+    while (hizli != null && hizli.next != null) { @@ Hızlı sona varınca...
+        yavas = yavas.next; @@ ...yavaş...
+        hizli = hizli.next.next; @@ ...ortada olur.
+    } @@ Döngü sonu.
+    DNode<T> sag = yavas.next; @@ Sağ yarının başı.
+    yavas.next = null; @@ Sol yarıyı kes.
+    sag.prev = null; @@ Sağ yarının geri bağını da kes.
+    DNode<T> sol = mergeSort(bas); @@ Sol yarıyı sırala.
+    sag = mergeSort(sag); @@ Sağ yarıyı sırala.
+    return merge(sol, sag); @@ İkisini birleştir.
+} @@ Metodun sonu.
+## İKİ SIRALI LİSTEYİ BİRLEŞTİR · merge() @@ Yeni düğüm yok: küçük olan düğüm sonuç listesinin sonuna bağlanır.
+public DNode<T> merge(DNode<T> a, DNode<T> b) { @@ a ve b: iki sıralı listenin başları.
+    DNode<T> bas = null, son = null; @@ Sonuç listesinin başı ve sonu.
+    while (a != null && b != null) { @@ İkisinde de düğüm varken...
+        DNode<T> kucuk; @@ Bu turda bağlanacak düğüm.
+        if (a.value.compareTo(b.value) <= 0) { kucuk = a; a = a.next; } @@ a'daki küçük ya da eşitse onu al, a ilerler.
+        else { kucuk = b; b = b.next; } @@ Değilse b'dekini al.
+        if (bas == null) bas = kucuk; else son.next = kucuk; @@ İlk düğümse baş olur, değilse sona bağlanır.
+        kucuk.prev = son; @@ Geri bağı kur.
+        son = kucuk; @@ Son ilerler.
+    } @@ Bir liste bitti.
+    DNode<T> kalan = (a != null) ? a : b; @@ Kalan liste zaten sıralı.
+    if (bas == null) return kalan; @@ Listelerden biri baştan boşsa öbürü sonuçtur.
+    son.next = kalan; @@ Kalanı sona bağla.
+    if (kalan != null) kalan.prev = son; @@ Geri bağı da kur.
+    return bas; @@ Birleşmiş listenin başı.
+} @@ Son finaldeki “iki dizi alan merge” sorusunun liste hâli.
+</script><script type="text/x-ann" data-t="Bağlı liste · hızlı sıralama">
+## HIZLI SIRALAMA · quickSort() @@ Pivot: parçanın ilk düğümü. Küçükler pivotun soluna, büyükler sağına; sonra iki taraf ayrı ayrı.
+public void quickSort() { @@ Dışarıdan çağrılan metot.
+    if (head == null) return; @@ Boş liste.
+    DNode<T> son = head; @@ Son düğümü bul (dizideki r = n − 1).
+    while (son.next != null) son = son.next; @@ Sona kadar git.
+    quickSort(head, son); @@ Bütün listeyi sırala.
+} @@ Metodun sonu.
+private void quickSort(DNode<T> l, DNode<T> r) { @@ l..r arasındaki düğümleri sıralar.
+    if (l == null || r == null || l == r || r.next == l) return; @@ Boş ya da tek düğümlü parça (dizideki l >= r).
+    DNode<T> s = partition(l, r); @@ Parçala; pivot s düğümünde kalıcı yerine oturur.
+    if (s != l) quickSort(l, s.prev); @@ Pivotun solu (dizideki l .. s − 1).
+    if (s != r) quickSort(s.next, r); @@ Pivotun sağı (dizideki s + 1 .. r).
+} @@ Metodun sonu.
+private DNode<T> partition(DNode<T> l, DNode<T> r) { @@ Pivotun son yerini döndürür.
+    T p = l.value; @@ Pivot değeri.
+    DNode<T> i = l; @@ i: pivottan küçüklerin son düğümü.
+    DNode<T> j = l.next; @@ j: taranan düğüm.
+    while (j != r.next) { @@ r dahil sona kadar.
+        if (j.value.compareTo(p) < 0) { @@ j'deki değer pivottan küçükse...
+            i = i.next; @@ ...küçükler bölgesini bir büyüt...
+            T temp = i.value; i.value = j.value; j.value = temp; @@ ...ve değeri oraya taşı.
+        } @@ if sonu.
+        j = j.next; @@ j++.
+    } @@ Tarama bitti.
+    T temp = l.value; l.value = i.value; i.value = temp; @@ Pivotu küçüklerin hemen sonuna koy.
+    return i; @@ Pivotun yeri.
+} @@ Listede geriye doğru gelen j gerekmediği için Hoare yerine bu (tek yönlü) parçalama kullanıldı.
+</script><div class="box"><b>Shell ve taban sıralama</b> listeye uygun değil: Shell, “aralık kadar ileri atla” işini dizide tek adımda yapar, listede her atlama için düğüm düğüm yürümek gerekir. Taban sıralama ise kovalar için ek yapı ister. Bu ikisi dizi sürümüyle bilinmeli.</div>
+<h3>Dizi sürümleri (slayttaki kod)</h3>
+<p>Soru <code>int[] arr</code> gibi bir dizi veriyorsa bunları yaz. Seçmeli, kabarcık ve eklemeli kodları hocanın vy11 slaytındaki Java kodunun aynısı.</p>
 <script type="text/x-ann" data-t="Seçmeli sıralama">
 ## SEÇMELİ SIRALAMA · sort() @@ Her turda sırasız kısmın en küçüğünü bulup başa koyar.
 void sort(int arr[]) { @@ Dizi referansla gelir; sıralama dizinin kendisi üzerinde yapılır.
