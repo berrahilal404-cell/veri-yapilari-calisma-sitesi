@@ -66,6 +66,7 @@ main{padding:clamp(20px,3.5vw,48px) clamp(16px,4vw,56px) 80px;max-width:1080px}
 <a href="#sort"><i>15</i>Sıralama algoritmaları</a>
 <div class="grp">Sınav</div>
 <a href="#exams"><i>★</i>Çıkmış sorular</a>
+<a href="#final"><i>★</i>Final hazırlık</a>
 </nav>
 <main id="main">
 <style>
@@ -2965,6 +2966,472 @@ public void DeleteEdge(T v1, T v2){ @@ v1: kenarın başladığı köşe, v2: gi
 <div class="box"><b>Not:</b> Eski sınavlar C# ile yazılmış (<code>CompareTo</code>, <code>Console.WriteLine</code>). Mantık Java ile aynı; C#'ta <code>int.CompareTo</code> −1/0/1 döndürür.</div>
 </div>
 </section>
+<!-- ================= FINAL HAZIRLIK ================= -->
+<section class="topic" id="final" data-title="Final hazırlık">
+<h2>Final hazırlık</h2>
+<p class="lede">Çıkmış finallerin konu ve soru türü (kod / uygulama) analizi ve bu dağılıma göre hazırlanmış, çözümlü üç deneme sınavı.</p>
+<div class="pane" data-label="Çıkmışların analizi">
+
+<div class="box warn"><b>Kısa özet:</b> Her finalde <b>çizge</b> ve <b>ağaç</b> sorusu var. Çizge soruları neredeyse hep <b>kod</b>. AVL, heap ve Huffman ağaçları çizdiren sorular <b>uygulama</b>. Son iki yılın finalleri yarı yarıya kod ve uygulama: hash tablosu, sıralama (merge / quick) ve BFS / topolojik sıralama öne çıkıyor.</div>
+
+<h3>Final 2012 (03.01.2012) · Gürhan Gündüz</h3><p>Kod 70p · Uygulama 30p · Teori 5p</p><div class="scroll"><table class="t"><tr><th>Soru</th><th>Konu</th><th>Tür</th><th>Puan</th></tr><tr><td>1a</td><td>Huffman ağacı kur</td><td><span class="tag" style="background:var(--acc);color:#111">UYGULAMA</span></td><td class="n">5</td></tr><tr><td>1b</td><td>Huffman ile kodla (ABACABAD)</td><td><span class="tag" style="background:var(--acc);color:#111">UYGULAMA</span></td><td class="n">5</td></tr><tr><td>1c</td><td>Huffman kodunu çöz</td><td><span class="tag" style="background:var(--acc);color:#111">UYGULAMA</span></td><td class="n">5</td></tr><tr><td>1d</td><td>Huffman ağacıyla metni kodlayan metot</td><td><span class="tag" style="background:var(--ink);color:var(--bg)">KOD</span></td><td class="n">20</td></tr><tr><td>2a</td><td>Heap özellikleri</td><td><span class="tag" style="background:#d8d8d4;color:#111">TEORİ</span></td><td class="n">5</td></tr><tr><td>2b</td><td>Düğüm tabanlı heap'i sıralayan metot (findParent, findTheLast hazır)</td><td><span class="tag" style="background:var(--ink);color:var(--bg)">KOD</span></td><td class="n">25</td></tr><tr><td>3</td><td>Bağlı liste çizgede toplam ağırlık</td><td><span class="tag" style="background:var(--ink);color:var(--bg)">KOD</span></td><td class="n">25</td></tr><tr><td>4</td><td>AVL'ye ekleme</td><td><span class="tag" style="background:var(--acc);color:#111">UYGULAMA</span></td><td class="n">15</td></tr></table></div>
+
+<h3>Final 2013 (Güz)</h3><p>Neredeyse tamamen uygulama; tek kod sorusu çizge.</p><div class="scroll"><table class="t"><tr><th>Soru</th><th>Konu</th><th>Tür</th><th>Puan</th></tr><tr><td>1a</td><td>Minimum açılım ağacı</td><td><span class="tag" style="background:var(--acc);color:#111">UYGULAMA</span></td><td class="n">5</td></tr><tr><td>1b</td><td>BFS ve DFS sırası (A'dan)</td><td><span class="tag" style="background:var(--acc);color:#111">UYGULAMA</span></td><td class="n">5</td></tr><tr><td>2</td><td>Dijkstra</td><td><span class="tag" style="background:var(--acc);color:#111">UYGULAMA</span></td><td class="n">15</td></tr><tr><td>3</td><td>AVL'ye ekleme ve silme</td><td><span class="tag" style="background:var(--acc);color:#111">UYGULAMA</span></td><td class="n">20</td></tr><tr><td>4</td><td>B-ağacı (capacity order 2) ekleme ve silme</td><td><span class="tag" style="background:var(--acc);color:#111">UYGULAMA</span></td><td class="n">15</td></tr><tr><td>5</td><td>Heap oluştur, heapify, sırala</td><td><span class="tag" style="background:var(--acc);color:#111">UYGULAMA</span></td><td class="n"></td></tr><tr><td>6</td><td>Coalesced hashing ekleme ve silme</td><td><span class="tag" style="background:var(--acc);color:#111">UYGULAMA</span></td><td class="n"></td></tr><tr><td>7</td><td>Çizgede DeleteEdge(v1, v2)</td><td><span class="tag" style="background:var(--ink);color:var(--bg)">KOD</span></td><td class="n"></td></tr></table></div>
+
+<h3>Final 2014 (07.01.2015, Ocak 2015 finali) · Gürhan Gündüz</h3><p>Ağırlıklı kod (yaklaşık 85p); uygulama yalnızca heap.</p><div class="scroll"><table class="t"><tr><th>Soru</th><th>Konu</th><th>Tür</th><th>Puan</th></tr><tr><td>1a</td><td>Çizgede bir düğümün komşularını listele</td><td><span class="tag" style="background:var(--ink);color:var(--bg)">KOD</span></td><td class="n">5</td></tr><tr><td>1b</td><td>Çizgeden düğüm sil</td><td><span class="tag" style="background:var(--ink);color:var(--bg)">KOD</span></td><td class="n">15</td></tr><tr><td>1c</td><td>İki düğüm arasında uzunluğu 2 olan yol var mı</td><td><span class="tag" style="background:var(--ink);color:var(--bg)">KOD</span></td><td class="n">15</td></tr><tr><td>2</td><td>Çift bağlı listede insertion sort (new Node yok)</td><td><span class="tag" style="background:var(--ink);color:var(--bg)">KOD</span></td><td class="n">25</td></tr><tr><td>3</td><td>Huffman: verilen kod geçerli mi</td><td><span class="tag" style="background:var(--ink);color:var(--bg)">KOD</span></td><td class="n">20</td></tr><tr><td>4a</td><td>Dizi heap mi? Açıkla</td><td><span class="tag" style="background:var(--acc);color:#111">UYGULAMA</span></td><td class="n"></td></tr><tr><td>4b</td><td>Dizinin heap olup olmadığını kontrol eden metot</td><td><span class="tag" style="background:var(--ink);color:var(--bg)">KOD</span></td><td class="n"></td></tr><tr><td>4c</td><td>Heap ağacı oluştur ve heapify</td><td><span class="tag" style="background:var(--acc);color:#111">UYGULAMA</span></td><td class="n"></td></tr></table></div>
+
+<h3>Laboratuvar finali 2019 (26.12.2019) · Şevket Umut Çakır</h3><p>Tamamen kod; her soru kısa, tek metot. Sınıflar son sayfada veriliyor.</p><div class="scroll"><table class="t"><tr><th>Soru</th><th>Konu</th><th>Tür</th><th>Puan</th></tr><tr><td>1</td><td>İki yığıt eşit mi (java.util.Stack)</td><td><span class="tag" style="background:var(--ink);color:var(--bg)">KOD</span></td><td class="n">12</td></tr><tr><td>2</td><td>Tek bağlı listede toplam</td><td><span class="tag" style="background:var(--ink);color:var(--bg)">KOD</span></td><td class="n">12</td></tr><tr><td>3</td><td>Kökün ardılı (successor)</td><td><span class="tag" style="background:var(--ink);color:var(--bg)">KOD</span></td><td class="n">12</td></tr><tr><td>4</td><td>Inorder dolaşma</td><td><span class="tag" style="background:var(--ink);color:var(--bg)">KOD</span></td><td class="n">12</td></tr><tr><td>5</td><td>Dizi tabanlı heap'te kökten en sola in</td><td><span class="tag" style="background:var(--ink);color:var(--bg)">KOD</span></td><td class="n">12</td></tr><tr><td>6</td><td>HashEntry dizisinde ara (doğrusal erişim)</td><td><span class="tag" style="background:var(--ink);color:var(--bg)">KOD</span></td><td class="n">12</td></tr><tr><td>7</td><td>En çok çıkan kenarı olan düğüm (out degree)</td><td><span class="tag" style="background:var(--ink);color:var(--bg)">KOD</span></td><td class="n">12</td></tr><tr><td>8</td><td>Çizgenin bütün kenarlarını yazdır</td><td><span class="tag" style="background:var(--ink);color:var(--bg)">KOD</span></td><td class="n">12</td></tr><tr><td>9</td><td>Çizgeleri düğüm sayısına göre karşılaştıran Comparator</td><td><span class="tag" style="background:var(--ink);color:var(--bg)">KOD</span></td><td class="n">12</td></tr><tr><td>10</td><td>İkili ağaçta düğüm sayısı</td><td><span class="tag" style="background:var(--ink);color:var(--bg)">KOD</span></td><td class="n">12</td></tr></table></div>
+
+<h3>Yakın tarihli final (fotoğraftaki)</h3><p>Lab finalinin son 3 sorusu teorik sınavla aynıymış.</p><div class="scroll"><table class="t"><tr><th>Soru</th><th>Konu</th><th>Tür</th><th>Puan</th></tr><tr><td>1</td><td>AVL ağacında en küçük değeri bulan metot</td><td><span class="tag" style="background:var(--ink);color:var(--bg)">KOD</span></td><td class="n"></td></tr><tr><td>2a</td><td>En çok çıkan kenarı olan vertex (kenar ağırlıkları toplamı en fazla)</td><td><span class="tag" style="background:var(--ink);color:var(--bg)">KOD</span></td><td class="n"></td></tr><tr><td>2b</td><td>Topolojik sıralama (findVertexIndegreeZero, copyGraph, checkCycle, Count hazır)</td><td><span class="tag" style="background:var(--ink);color:var(--bg)">KOD</span></td><td class="n"></td></tr><tr><td>3</td><td>Doğrusal erişimle hash: ekle / sil, ortalama erişim sayısı (olmayan eleman silinebilir)</td><td><span class="tag" style="background:var(--acc);color:#111">UYGULAMA</span></td><td class="n"></td></tr><tr><td>4</td><td>Merge sort'un birleştirme metodu (iki dizi alıyor)</td><td><span class="tag" style="background:var(--ink);color:var(--bg)">KOD</span></td><td class="n"></td></tr><tr><td>Lab 1</td><td>AVL'de kök değerine en yakın değere sahip düğüm</td><td><span class="tag" style="background:var(--ink);color:var(--bg)">KOD</span></td><td class="n"></td></tr></table></div>
+
+<h3>2025–26 finali (not)</h3><p>Yarısı kod, yarısı uygulama; bu yılın finali de böyle bekleniyor.</p><div class="scroll"><table class="t"><tr><th>Soru</th><th>Konu</th><th>Tür</th><th>Puan</th></tr><tr><td>—</td><td>Hash tablosu</td><td><span class="tag" style="background:var(--acc);color:#111">UYGULAMA</span></td><td class="n"></td></tr><tr><td>—</td><td>BFS kodu</td><td><span class="tag" style="background:var(--ink);color:var(--bg)">KOD</span></td><td class="n"></td></tr><tr><td>—</td><td>Huffman kodu</td><td><span class="tag" style="background:var(--ink);color:var(--bg)">KOD</span></td><td class="n"></td></tr><tr><td>—</td><td>Quick sort uygulaması</td><td><span class="tag" style="background:var(--acc);color:#111">UYGULAMA</span></td><td class="n"></td></tr></table></div>
+
+<h3>Konu bazında sıklık</h3>
+<div class="scroll"><table class="t"><tr><th>Konu</th><th>2012</th><th>2013</th><th>2014</th><th>Lab 2019</th><th>Yakın</th><th>25–26</th><th>Ne soruluyor</th></tr>
+<tr><td><b>Çizge (kod)</b></td><td>K</td><td>K</td><td>K K K</td><td>K K K</td><td>K K</td><td>K</td><td>Toplam ağırlık, komşular, düğüm/kenar silme, out degree, BFS, topolojik sıra</td></tr>
+<tr><td>Çizge algoritmaları</td><td></td><td>U U</td><td></td><td></td><td></td><td></td><td>MST, Dijkstra, BFS/DFS sırası</td></tr>
+<tr><td><b>Huffman</b></td><td>U U U K</td><td></td><td>K</td><td></td><td></td><td>K</td><td>Ağaç kur, kodla, çöz; kodlayan / doğrulayan metot</td></tr>
+<tr><td><b>Heap</b></td><td>T K</td><td>U</td><td>U K U</td><td>K</td><td></td><td></td><td>Heapify, heap mi, heap sort, dizi tabanlı metot</td></tr>
+<tr><td><b>AVL / BST</b></td><td>U</td><td>U</td><td></td><td>K K K</td><td>K K</td><td></td><td>Ekleme/silme çizimi; en küçük, ardıl, köke en yakın, düğüm sayısı</td></tr>
+<tr><td><b>Hash</b></td><td></td><td>U</td><td></td><td>K</td><td>U</td><td>U</td><td>Doğrusal erişim + ortalama erişim, coalesced, ara metodu</td></tr>
+<tr><td><b>Sıralama</b></td><td>(K)</td><td></td><td>K</td><td></td><td>K</td><td>U</td><td>Merge metodu, quick sort uygulaması, insertion sort (liste)</td></tr>
+<tr><td>B-ağacı</td><td></td><td>U</td><td></td><td></td><td></td><td></td><td>Ekleme, silme</td></tr>
+<tr><td>Liste / yığıt</td><td></td><td></td><td>K</td><td>K K</td><td></td><td></td><td>Çift bağlı listede sıralama, yığıt eşitliği, liste toplamı</td></tr></table></div>
+
+<h3>Bu final için tahmin</h3>
+<div class="cmp"><div><h4>Kod yarısında büyük ihtimalle</h4><ul>
+<li>Çizge: BFS / DFS, out degree ya da ağırlık toplamı, topolojik sıra, düğüm / kenar silme</li>
+<li>Huffman: kodlayan, çözen ya da doğrulayan metot</li>
+<li>Ağaç: en küçük / en büyük, ardıl, köke en yakın, yaprak / düğüm sayısı</li>
+<li>Sıralama: merge metodu</li>
+<li>Hash: ara / sil (isActive)</li></ul></div>
+<div><h4>Uygulama yarısında büyük ihtimalle</h4><ul>
+<li>Hash: doğrusal erişim + ortalama erişim sayısı</li>
+<li>Quick sort ya da merge sort adımları</li>
+<li>AVL ekleme (+ silme)</li>
+<li>Heap: heapify, deleteMin, heap sort</li>
+<li>Huffman ağacı kur, kodla, çöz</li>
+<li>MST, Dijkstra, BFS / DFS sırası</li></ul></div></div>
+<p>Aşağıdaki üç deneme bu dağılıma göre hazırlandı: her birinde 3 kod, 3 uygulama sorusu var. Önce süre tutarak kâğıtta çöz, sonra çözümü aç.</p>
+
+</div>
+<div class="pane" data-label="Deneme 1">
+<p class="legend">Önce soruyu süre tutarak kâğıtta çöz, sonra “Çözümü göster”e tıkla. Kod çözümlerinde her satırın yanında açıklaması var; kodların hepsi Java ile derlenip test edildi.</p>
+<details class="box"><summary><b>Sınavda verilen sınıflar</b> (bütün denemelerde aynı; kurucular gösterilmedi)</summary>
+<pre class="mono" style="font-size:13px;white-space:pre-wrap">class BTNode&lt;T&gt; {            // ikili ağaç / AVL düğümü
+    T value; BTNode&lt;T&gt; left, right;
+}
+class HNode {                  // Huffman düğümü; yapraklarda value = harf
+    String value; int frequency; HNode left, right;
+}
+class HashEntry&lt;T&gt; {
+    T value; boolean isActive; // isActive == false ise değer silinmiştir
+}
+class Edge&lt;T&gt;   { Vertex&lt;T&gt; from, to; int weight; }
+class Vertex&lt;T&gt; { T value; List&lt;Edge&lt;T&gt;&gt; edges; }      // çıkan kenarlar
+class Graph&lt;T&gt;  { List&lt;Vertex&lt;T&gt;&gt; vertices;
+                 Vertex&lt;T&gt; getVertex(T value); }         // değeri verilen düğümü döndürür
+
+// Hocanın bağlı liste çizgesi (Final 2012 / 2014 tarzı)
+class Vertex { int vertexId; Vertex nextVertex; Edge edgeLink; }
+class Edge   { int vertexId; int weight; Edge nextEdge; }</pre></details><p><b>Süre 100 dk · 6 soru · Kod 50p · Uygulama 50p</b></p>
+<div class="q"><h4><span class="tag" style="background:var(--acc);color:#111">UYGULAMA</span> S1 · Huffman — 20p</h4>
+<p>Frekanslar: <b>A 12 · B 4 · C 8 · D 3 · E 20 · F 9</b></p>
+<p>(a) Huffman ağacını oluşturun. (b) Her harfin kodunu yazın. (c) <b>FACE</b> kelimesini kodlayın. (d) <b>100101100011</b> dizgesini çözün.</p>
+<details><summary>Çözümü göster</summary>
+<p>Her adımda en küçük iki ağaç birleşir, küçük olan sola.</p>
+<table class="t"><tr><th>Adım</th><th>Birleşen</th><th>Yeni</th></tr><tr><td>1</td><td>D 3 + B 4</td><td>7</td></tr><tr><td>2</td><td>[DB] 7 + C 8</td><td>15</td></tr><tr><td>3</td><td>F 9 + A 12</td><td>21</td></tr><tr><td>4</td><td>[DBC] 15 + E 20</td><td>35</td></tr><tr><td>5</td><td>[FA] 21 + [DBCE] 35</td><td>56 (kök)</td></tr></table>
+<div class="tree" data-t="56(21(F:9,A:12),35(15(7(D:3,B:4),C:8),E:20))"></div>
+<table class="t"><tr><th>Harf</th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th><th>F</th></tr><tr><th>Kod</th><td class="mono">01</td><td class="mono">1001</td><td class="mono">101</td><td class="mono">1000</td><td class="mono">11</td><td class="mono">00</td></tr></table>
+<p>(c) FACE → 00 · 01 · 101 · 11 = <b class="mono">000110111</b> (9 bit)</p>
+<p>(d) 1001 · 01 · 1000 · 11 → <b>BADE</b></p>
+<p>Ortalama kod uzunluğu: 134 / 56 ≈ 2,39 bit.</p>
+</details></div>
+<div class="q"><h4><span class="tag" style="background:var(--ink);color:var(--bg)">KOD</span> S2 · Huffman ağacıyla çözen metot — 15p</h4>
+<p>Daha önce oluşturulmuş Huffman ağacının kökünü ve 0/1'lerden oluşan bir dizgeyi alan, dizgeyi çözüp metni döndüren metodu yazın. Kod geçersizse (gidilecek dal yoksa ya da son harf yarım kalırsa) <code>null</code> döndürsün.</p>
+<pre class="mono">public static String decode(HNode root, String bits)</pre>
+<details><summary>Çözümü göster</summary>
+<script type="text/x-ann" data-t="Deneme 1 · S2 · decode">
+## HUFFMAN ÇÖZME · decode() @@ 0 → sola, 1 → sağa; yaprağa gelince harfi yaz, köke dön.
+public static String decode(HNode root, String bits) { @@ Kök ve 0/1 dizgesi alır, çözülmüş metni döndürür.
+    StringBuilder sonuc = new StringBuilder(); @@ Çözülen harfleri biriktirmek için (String'e += yerine daha hızlı).
+    HNode cur = root; @@ Ağaçta nerede olduğumuzu tutan işaretçi; kökten başlar.
+    for (int i = 0; i < bits.length(); i++) { @@ Dizgenin her biti için...
+        cur = (bits.charAt(i) == '0') ? cur.left : cur.right; @@ ...0 ise sol çocuğa, 1 ise sağ çocuğa in.
+        if (cur == null) return null; @@ Gidilecek dal yoksa kod geçersiz.
+        if (cur.left == null && cur.right == null) { @@ İki çocuğu da yoksa yapraktayız: bir harf tamamlandı.
+            sonuc.append(cur.value); @@ Yapraktaki harfi sonuca ekle.
+            cur = root; @@ Sonraki harf için tekrar kökten başla.
+        } @@ if bloğunun sonu.
+    } @@ for döngüsünün sonu.
+    if (cur != root) return null; @@ Bitler bittiğinde kökte değilsek son harf yarım kaldı: geçersiz.
+    return sonuc.toString(); @@ Çözülen metni döndür.
+} @@ Metodun sonu. Final 2014-S3 (kod geçerli mi) bu metodun aynısı; sadece true/false döndürür.
+</script>
+</details></div>
+<div class="q"><h4><span class="tag" style="background:var(--acc);color:#111">UYGULAMA</span> S3 · Doğrusal erişim (linear probing) — 15p</h4>
+<p>Boyutu <b>11</b>, <b>h(x) = x mod 11</b> olan tabloya aşağıdaki işlemleri doğrusal erişimle uygulayın. Her işlemin erişim sayısını ve <b>ortalama erişim sayısını</b> bulun. Silme işaretlemeyle (tembel silme) yapılır. (Uyarı: tabloda olmayan elemanlar da silinmek istenebilir.)</p>
+<p class="mono">Ekle 22, Ekle 35, Ekle 44, Ekle 13, Ekle 24, Sil 35, Ekle 46, Sil 57, Ekle 10, Ekle 21, Sil 24, Sil 32</p>
+<details><summary>Çözümü göster</summary>
+<p>Bakılan her kutu, silinmiş kutular dahil, 1 erişim. Ekleme ilk boş ya da silinmiş kutuya yapılır; silme ve arama boş kutuya gelince durur.</p>
+<div class="scroll"><table class="t"><tr><th>İşlem</th><th>h</th><th>Bakılan</th><th>Sonuç</th><th>Erişim</th></tr>
+<tr><td>Ekle 22</td><td>0</td><td>0</td><td>0</td><td>1</td></tr>
+<tr><td>Ekle 35</td><td>2</td><td>2</td><td>2</td><td>1</td></tr>
+<tr><td>Ekle 44</td><td>0</td><td>0, 1</td><td>1</td><td>2</td></tr>
+<tr><td>Ekle 13</td><td>2</td><td>2, 3</td><td>3</td><td>2</td></tr>
+<tr><td>Ekle 24</td><td>2</td><td>2, 3, 4</td><td>4</td><td>3</td></tr>
+<tr><td>Sil 35</td><td>2</td><td>2</td><td>bulundu, 2 silindi</td><td>1</td></tr>
+<tr><td>Ekle 46</td><td>2</td><td>2</td><td>silinmiş kutu: 2</td><td>1</td></tr>
+<tr><td>Sil 57</td><td>2</td><td>2, 3, 4, 5 (boş)</td><td><b>yok</b></td><td>4</td></tr>
+<tr><td>Ekle 10</td><td>10</td><td>10</td><td>10</td><td>1</td></tr>
+<tr><td>Ekle 21</td><td>10</td><td>10, 0, 1, 2, 3, 4, 5</td><td>5 (başa döndü)</td><td>7</td></tr>
+<tr><td>Sil 24</td><td>2</td><td>2, 3, 4</td><td>bulundu, 4 silindi</td><td>3</td></tr>
+<tr><td>Sil 32</td><td>10</td><td>10, 0, 1, 2, 3, 4 (silinmiş, atla), 5, 6 (boş)</td><td><b>yok</b></td><td>8</td></tr></table></div>
+<div class="arrs" data-a="{&quot;cells&quot;: [&quot;22&quot;, &quot;44&quot;, &quot;46&quot;, &quot;13&quot;, &quot;&quot;, &quot;21&quot;, &quot;&quot;, &quot;&quot;, &quot;&quot;, &quot;&quot;, &quot;10&quot;], &quot;start&quot;: 0, &quot;bad&quot;: [4], &quot;sub&quot;: [&quot;&quot;, &quot;&quot;, &quot;&quot;, &quot;&quot;, &quot;silindi&quot;, &quot;&quot;, &quot;&quot;, &quot;&quot;, &quot;&quot;, &quot;&quot;, &quot;&quot;], &quot;title&quot;: &quot;Son durum&quot;}"></div>
+<p>Toplam 34 erişim, 12 işlem → <b>ortalama 34 / 12 ≈ 2,83</b></p>
+</details></div>
+<div class="q"><h4><span class="tag" style="background:var(--ink);color:var(--bg)">KOD</span> S4 · BFS — 20p</h4>
+<p>Bir çizgeyi ve başlangıç değerini alan, düğümleri <b>enine arama (BFS)</b> sırasıyla ekrana yazdıran metodu yazın. Kenarlar <code>edges</code> listesindeki sırayla gezilecek.</p>
+<pre class="mono">public static &lt;T&gt; void bfs(Graph&lt;T&gt; g, T start)</pre>
+<details><summary>Çözümü göster</summary>
+<script type="text/x-ann" data-t="Deneme 1 · S4 · bfs">
+## ENİNE ARAMA · bfs() @@ Kuyruk kullanır: önce bütün komşular, sonra komşuların komşuları.
+public static <T> void bfs(Graph<T> g, T start) { @@ Çizge ve başlangıç değeri alır.
+    Vertex<T> s = g.getVertex(start); @@ Başlangıç değerine ait düğümü bul.
+    if (s == null) return; @@ Böyle bir düğüm yoksa yapacak bir şey yok.
+    Queue<Vertex<T>> kuyruk = new LinkedList<>(); @@ Ziyaret sırasını tutan kuyruk (FIFO).
+    Set<Vertex<T>> ziyaret = new HashSet<>(); @@ Kuyruğa girmiş düğümler; aynı düğüm iki kez girmesin.
+    kuyruk.add(s); @@ Başlangıç düğümü kuyruğa girer...
+    ziyaret.add(s); @@ ...ve hemen işaretlenir.
+    while (!kuyruk.isEmpty()) { @@ Kuyruk boşalana kadar...
+        Vertex<T> u = kuyruk.poll(); @@ ...baştaki düğümü çıkar...
+        System.out.print(u.value + " "); @@ ...ve yazdır.
+        for (Edge<T> e : u.edges) { @@ u'dan çıkan her kenar için...
+            if (!ziyaret.contains(e.to)) { @@ ...kenarın gittiği düğüm daha önce görülmediyse...
+                ziyaret.add(e.to); @@ ...işaretle (kuyruğa girerken işaretlemek tekrarı önler)...
+                kuyruk.add(e.to); @@ ...ve kuyruğun sonuna ekle.
+            } @@ if sonu.
+        } @@ for sonu.
+    } @@ while sonu.
+    System.out.println(); @@ Satır sonu.
+} @@ DFS için tek fark: Queue yerine Stack (ya da özyineleme).
+</script>
+</details></div>
+<div class="q"><h4><span class="tag" style="background:var(--acc);color:#111">UYGULAMA</span> S5 · Quick sort — 15p</h4>
+<p><b>6 2 9 1 7 4 8 3 5</b> dizisini, pivotu her zaman alt dizinin <b>ilk elemanı</b> seçen hızlı sıralama (Hoare parçalama) ile sıralayın. Her parçalamada yapılan takasları ve pivotun yerini gösterin.</p>
+<details><summary>Çözümü göster</summary>
+<p>i soldan pivottan büyük-eşit, j sağdan pivottan küçük-eşit arar; ikisi durunca takas. i ≥ j olunca pivot A[j] ile yer değiştirir.</p>
+<div class="scroll"><table class="t"><tr><th>Çağrı</th><th>Pivot</th><th>Takaslar</th><th>Pivot sonrası dizi</th><th>s</th></tr>
+<tr><td>qs(0, 8)</td><td>6</td><td>9 ↔ 5 → <span class="mono">6 2 5 1 7 4 8 3 9</span><br>7 ↔ 3 → <span class="mono">6 2 5 1 3 4 8 7 9</span><br>i = 6, j = 5 kesişti → 6 ↔ 4</td><td class="mono">4 2 5 1 3 <b>6</b> 8 7 9</td><td>5</td></tr>
+<tr><td>qs(0, 4)</td><td>4</td><td>5 ↔ 3 → <span class="mono">4 2 3 1 5</span><br>kesişti → 4 ↔ 1</td><td class="mono">1 2 3 <b>4</b> 5 6 8 7 9</td><td>3</td></tr>
+<tr><td>qs(0, 2)</td><td>1</td><td>takas yok, kesişti → 1 kendisiyle</td><td class="mono"><b>1</b> 2 3 4 5 6 8 7 9</td><td>0</td></tr>
+<tr><td>qs(1, 2)</td><td>2</td><td>takas yok</td><td class="mono">1 <b>2</b> 3 4 5 6 8 7 9</td><td>1</td></tr>
+<tr><td>qs(6, 8)</td><td>8</td><td>kesişti → 8 ↔ 7</td><td class="mono">1 2 3 4 5 6 7 <b>8</b> 9</td><td>7</td></tr></table></div>
+<p>Tek elemanlı ya da boş çağrılar (qs(4,4), qs(3,2), qs(6,6), qs(8,8) …) hiçbir şey yapmadan döner. Sonuç: <b>1 2 3 4 5 6 7 8 9</b></p>
+</details></div>
+<div class="q"><h4><span class="tag" style="background:var(--ink);color:var(--bg)">KOD</span> S6 · AVL / ikili arama ağacı — 15p</h4>
+<p>(a) AVL ağacının kökünü alıp <b>en büyük değeri</b> döndüren metodu yazın.<br>(b) İkili ağaçtaki <b>yaprak sayısını</b> döndüren metodu yazın.</p>
+<pre class="mono">public static &lt;T&gt; T enBuyuk(BTNode&lt;T&gt; root)
+public static &lt;T&gt; int yaprakSayisi(BTNode&lt;T&gt; node)</pre>
+<details><summary>Çözümü göster</summary>
+<script type="text/x-ann" data-t="Deneme 1 · S6 · enBuyuk, yaprakSayisi">
+## EN BÜYÜK DEĞER · enBuyuk() @@ AVL de bir BST'dir: en büyük değer en sağdaki düğümdedir.
+public static <T> T enBuyuk(BTNode<T> root) { @@ Kökü alır, en büyük değeri döndürür.
+    if (root == null) return null; @@ Boş ağaç.
+    BTNode<T> cur = root; @@ Kökten başla.
+    while (cur.right != null) @@ Sağ çocuk olduğu sürece...
+        cur = cur.right; @@ ...sağa in.
+    return cur.value; @@ Sağı boş olan düğüm en büyüktür. (En küçük için: left ile aynısı.)
+} @@ Metodun sonu. O(log n), çünkü AVL'nin yüksekliği log n.
+## YAPRAK SAYISI · yaprakSayisi() @@ Özyinelemeli: sol ve sağ alt ağaçların yaprak sayılarının toplamı.
+public static <T> int yaprakSayisi(BTNode<T> node) { @@ Bir düğüm alır.
+    if (node == null) return 0; @@ Boş alt ağaçta yaprak yok.
+    if (node.left == null && node.right == null) return 1; @@ Çocuğu olmayan düğüm yapraktır.
+    return yaprakSayisi(node.left) + yaprakSayisi(node.right); @@ Değilse iki alt ağacın yaprak sayısını topla.
+} @@ Düğüm sayısı için son satır: 1 + sol + sağ (Lab 2019-S10).
+</script>
+</details></div>
+
+</div>
+<div class="pane" data-label="Deneme 2">
+<p class="legend">Önce soruyu süre tutarak kâğıtta çöz, sonra “Çözümü göster”e tıkla. Kod çözümlerinde her satırın yanında açıklaması var; kodların hepsi Java ile derlenip test edildi.</p>
+<details class="box"><summary><b>Sınavda verilen sınıflar</b> (bütün denemelerde aynı; kurucular gösterilmedi)</summary>
+<pre class="mono" style="font-size:13px;white-space:pre-wrap">class BTNode&lt;T&gt; {            // ikili ağaç / AVL düğümü
+    T value; BTNode&lt;T&gt; left, right;
+}
+class HNode {                  // Huffman düğümü; yapraklarda value = harf
+    String value; int frequency; HNode left, right;
+}
+class HashEntry&lt;T&gt; {
+    T value; boolean isActive; // isActive == false ise değer silinmiştir
+}
+class Edge&lt;T&gt;   { Vertex&lt;T&gt; from, to; int weight; }
+class Vertex&lt;T&gt; { T value; List&lt;Edge&lt;T&gt;&gt; edges; }      // çıkan kenarlar
+class Graph&lt;T&gt;  { List&lt;Vertex&lt;T&gt;&gt; vertices;
+                 Vertex&lt;T&gt; getVertex(T value); }         // değeri verilen düğümü döndürür
+
+// Hocanın bağlı liste çizgesi (Final 2012 / 2014 tarzı)
+class Vertex { int vertexId; Vertex nextVertex; Edge edgeLink; }
+class Edge   { int vertexId; int weight; Edge nextEdge; }</pre></details><p><b>Süre 100 dk · 6 soru · Kod 50p · Uygulama 50p</b></p>
+<div class="q"><h4><span class="tag" style="background:var(--acc);color:#111">UYGULAMA</span> S1 · AVL — 20p</h4>
+<p><b>40, 20, 10, 25, 30, 22, 50, 45, 47</b> değerlerini sırasıyla AVL ağacına ekleyin. Her döndürmenin türünü (LL, RR, LR, RL) yazın. Son olarak <b>30</b>'u silin.</p>
+<details><summary>Çözümü göster</summary>
+<p>BF = sağ yükseklik − sol yükseklik.</p>
+<div class="scroll"><table class="t"><tr><th>Ekle</th><th>Bozulan</th><th>Döndürme</th><th>Sonra</th></tr>
+<tr><td>40, 20</td><td>—</td><td>—</td><td class="mono">40(20, )</td></tr>
+<tr><td>10</td><td>40: −2, 20: −1</td><td><b>LL</b> (40'ta sağa)</td><td class="mono">20(10, 40)</td></tr>
+<tr><td>25</td><td>—</td><td>—</td><td class="mono">20(10, 40(25, ))</td></tr>
+<tr><td>30</td><td>40: −2, 25: +1</td><td><b>LR</b> (25'te sola, 40'ta sağa)</td><td class="mono">20(10, 30(25, 40))</td></tr>
+<tr><td>22</td><td>20: +2, 30: −1</td><td><b>RL</b> (30'da sağa, 20'de sola)</td><td class="mono">25(20(10, 22), 30( , 40))</td></tr>
+<tr><td>50</td><td>30: +2, 40: +1</td><td><b>RR</b> (30'da sola)</td><td class="mono">25(20(10, 22), 40(30, 50))</td></tr>
+<tr><td>45</td><td>—</td><td>—</td><td class="mono">25(20(10, 22), 40(30, 50(45, )))</td></tr>
+<tr><td>47</td><td>50: −2, 45: +1</td><td><b>LR</b> (45'te sola, 50'de sağa)</td><td class="mono">25(20(10, 22), 40(30, 47(45, 50)))</td></tr></table></div>
+<div class="tree" data-t="25(20(10,22),40(30,47(45,50)))"></div>
+<p><b>30'u sil:</b> 30 yaprak, doğrudan silinir. 40'ın solu boşalır: sol 0, sağ 2 → BF <b>+2</b>. Yüksek çocuk 47'nin BF'si <b>0</b>. Silmede çocuk 0 ise tek döndürme yeterli → <b>RR</b> (40'ta sola).</p>
+<div class="tree" data-t="25(20(10,22),47(40(,45),50))" data-hl="47"></div>
+</details></div>
+<div class="q"><h4><span class="tag" style="background:var(--ink);color:var(--bg)">KOD</span> S2 · Köke en yakın değer — 15p (Lab finalinde çıktı)</h4>
+<p>AVL ağacının kökünü alan ve <b>kök düğümün değerine en yakın değere sahip düğümü</b> döndüren metodu yazın (kökün kendisi hariç). Kökün tek başına olduğu durumda <code>null</code> döndürsün.</p>
+<pre class="mono">public static BTNode&lt;Integer&gt; kokeEnYakin(BTNode&lt;Integer&gt; root)</pre>
+<details><summary>Çözümü göster</summary>
+<p><b>Fikir:</b> Köke en yakın değer ya hemen küçüğü (<b>öncel</b>: sol alt ağacın en büyüğü) ya da hemen büyüğüdür (<b>ardıl</b>: sağ alt ağacın en küçüğü). Bütün ağacı gezmeye gerek yok; iki adayı bulup farklarını karşılaştır.</p><script type="text/x-ann" data-t="Deneme 2 · S2 · kokeEnYakin">
+## KÖKE EN YAKIN · kokeEnYakin() @@ Öncel ve ardıldan, köke farkı küçük olanı döndürür.
+public static BTNode<Integer> kokeEnYakin(BTNode<Integer> root) { @@ Kökü alır.
+    if (root == null) return null; @@ Boş ağaç.
+    BTNode<Integer> once = null, sonra = null; @@ İki aday: öncel ve ardıl.
+    if (root.left != null) { @@ Sol alt ağaç varsa...
+        once = root.left; @@ ...bir kez sola...
+        while (once.right != null) once = once.right; @@ ...sonra gidebildiğin kadar sağa: öncel.
+    } @@ if sonu.
+    if (root.right != null) { @@ Sağ alt ağaç varsa...
+        sonra = root.right; @@ ...bir kez sağa...
+        while (sonra.left != null) sonra = sonra.left; @@ ...sonra gidebildiğin kadar sola: ardıl.
+    } @@ if sonu.
+    if (once == null) return sonra; @@ Sol yoksa tek aday ardıl (o da yoksa null döner).
+    if (sonra == null) return once; @@ Sağ yoksa tek aday öncel.
+    int f1 = root.value - once.value; @@ Öncelin köke uzaklığı (öncel küçük olduğu için pozitif).
+    int f2 = sonra.value - root.value; @@ Ardılın köke uzaklığı.
+    return (f1 <= f2) ? once : sonra; @@ Farkı küçük olanı döndür (eşitse önceli).
+} @@ Örnek: kök 25, öncel 22 (fark 3), ardıl 30 (fark 5) → 22.
+</script>
+</details></div>
+<div class="q"><h4><span class="tag" style="background:var(--acc);color:#111">UYGULAMA</span> S3 · Heap — 15p</h4>
+<p>Dizi (ilk indeks boş): <b>_ 12 5 20 3 8 15 1 18</b></p>
+<p>(a) Heap ağacını çizin ve <b>min-heap</b> için heapify uygulayın. (b) İki kez <code>deleteMin</code> yapın. (c) Sonra <b>4</b>'ü ekleyin. Her adımda diziyi yazın.</p>
+<details><summary>Çözümü göster</summary>
+<p>(a) n = 8, n/2 = 4. 4, 3, 2, 1. indeksler sırayla aşağı süzülür (küçük çocukla).</p>
+<table class="t"><tr><th>i</th><th>Olan</th><th>Dizi</th></tr>
+<tr><td>4 (3)</td><td>çocuk 18 → 3 küçük, değişmez</td><td class="mono">12 5 20 3 8 15 1 18</td></tr>
+<tr><td>3 (20)</td><td>çocuklar 15, 1 → 1 ile değiş</td><td class="mono">12 5 1 3 8 15 20 18</td></tr>
+<tr><td>2 (5)</td><td>çocuklar 3, 8 → 3 ile değiş; 5'in çocuğu 18 → dur</td><td class="mono">12 3 1 5 8 15 20 18</td></tr>
+<tr><td>1 (12)</td><td>çocuklar 3, 1 → 1 ile değiş; 12'nin çocukları 15, 20 → dur</td><td class="mono"><b>1 3 12 5 8 15 20 18</b></td></tr></table>
+<div class="tree" data-t="1(3(5(18,),8),12(15,20))"></div>
+<p>(b) <b>deleteMin → 1:</b> son eleman 18 köke, 3 ile, sonra 5 ile değişir → <span class="mono">3 5 12 18 8 15 20</span><br>
+<b>deleteMin → 3:</b> son eleman 20 köke, 5 ile, sonra 8 ile değişir → <span class="mono">5 8 12 18 20 15</span></p>
+<p>(c) <b>4 ekle:</b> sona (7. indeks) konur. Ebeveyni 12 → değiş; ebeveyni 5 → değiş → <span class="mono"><b>4 8 5 18 20 15 12</b></span></p>
+<div class="tree" data-t="4(8(18,20),5(15,12))" data-hl="4"></div>
+</details></div>
+<div class="q"><h4><span class="tag" style="background:var(--ink);color:var(--bg)">KOD</span> S4 · Merge — 10p (son finalde çıktı)</h4>
+<p>Küçükten büyüğe sıralı iki tamsayı dizisini alıp ikisini birleştiren ve sıralı yeni diziyi döndüren metodu yazın (merge sort'un birleştirme adımı).</p>
+<pre class="mono">public static int[] merge(int[] a, int[] b)</pre>
+<details><summary>Çözümü göster</summary>
+<script type="text/x-ann" data-t="Deneme 2 · S4 · merge">
+## BİRLEŞTİR · merge() @@ İki dizinin başında birer işaretçi; küçük olanı sonuca yaz, onun işaretçisini ilerlet.
+public static int[] merge(int[] a, int[] b) { @@ İki sıralı dizi alır.
+    int[] c = new int[a.length + b.length]; @@ Sonuç dizisi: iki dizinin toplam uzunluğu kadar.
+    int i = 0, j = 0, k = 0; @@ i: a'da, j: b'de, k: c'de sıradaki konum.
+    while (i < a.length && j < b.length) { @@ İki dizide de eleman varken...
+        if (a[i] <= b[j]) c[k++] = a[i++]; @@ ...a'daki küçük ya da eşitse onu yaz, i ve k ilerler.
+        else c[k++] = b[j++]; @@ ...değilse b'dekini yaz.
+    } @@ Dizilerden biri bitti.
+    while (i < a.length) c[k++] = a[i++]; @@ a'da kalan varsa olduğu gibi kopyala (zaten sıralı).
+    while (j < b.length) c[k++] = b[j++]; @@ b'de kalan varsa kopyala. (İki döngüden yalnız biri çalışır.)
+    return c; @@ Birleşmiş diziyi döndür.
+} @@ En fazla a.length + b.length − 1 karşılaştırma: O(n).
+</script>
+</details></div>
+<div class="q"><h4><span class="tag" style="background:var(--acc);color:#111">UYGULAMA</span> S5 · Dijkstra — 15p</h4>
+<p>Aşağıdaki yönlü çizgede <b>A</b>'dan diğer bütün düğümlere en kısa yolları Dijkstra algoritmasıyla bulun. Her adımı tabloda gösterin.</p><div class="graph" data-g="{&quot;nodes&quot;: {&quot;A&quot;: [50, 160], &quot;B&quot;: [230, 50], &quot;C&quot;: [230, 270], &quot;D&quot;: [430, 50], &quot;E&quot;: [430, 270], &quot;F&quot;: [600, 160]}, &quot;edges&quot;: [[&quot;A&quot;, &quot;B&quot;, 4], [&quot;A&quot;, &quot;C&quot;, 2], [&quot;C&quot;, &quot;B&quot;, 1], [&quot;B&quot;, &quot;D&quot;, 10], [&quot;C&quot;, &quot;E&quot;, 3], [&quot;E&quot;, &quot;D&quot;, 4], [&quot;D&quot;, &quot;F&quot;, 11], [&quot;E&quot;, &quot;F&quot;, 9]], &quot;dir&quot;: true}" data-o="{}"></div>
+<details><summary>Çözümü göster</summary>
+<div class="scroll"><table class="t"><tr><th>Adım</th><th>T</th><th>B</th><th>C</th><th>D</th><th>E</th><th>F</th></tr>
+<tr><td>1</td><td>A</td><td>4 (A-B)</td><td><b>2</b> (A-C)</td><td>∞</td><td>∞</td><td>∞</td></tr>
+<tr><td>2</td><td>A, C</td><td><b>3</b> (A-C-B)</td><td>–</td><td>∞</td><td>5 (A-C-E)</td><td>∞</td></tr>
+<tr><td>3</td><td>A, C, B</td><td>–</td><td>–</td><td>13 (A-C-B-D)</td><td><b>5</b> (A-C-E)</td><td>∞</td></tr>
+<tr><td>4</td><td>A, C, B, E</td><td>–</td><td>–</td><td><b>9</b> (A-C-E-D)</td><td>–</td><td>14 (A-C-E-F)</td></tr>
+<tr><td>5</td><td>A, C, B, E, D</td><td>–</td><td>–</td><td>–</td><td>–</td><td><b>14</b> (A-C-E-F)</td></tr>
+<tr><th>Sonuç</th><th></th><th>3 · A-C-B</th><th>2 · A-C</th><th>9 · A-C-E-D</th><th>5 · A-C-E</th><th>14 · A-C-E-F</th></tr></table></div>
+<p>Dikkat: B'ye doğrudan kenar 4 ama C üzerinden 2 + 1 = 3 daha kısa. D'ye B üzerinden 13 iken E kesinleşince 5 + 4 = 9'a düşüyor. D kesinleşince D→F ile 9 + 11 = 20, 14'ten büyük olduğu için F değişmez.</p>
+<div class="graph" data-g="{&quot;nodes&quot;: {&quot;A&quot;: [50, 160], &quot;B&quot;: [230, 50], &quot;C&quot;: [230, 270], &quot;D&quot;: [430, 50], &quot;E&quot;: [430, 270], &quot;F&quot;: [600, 160]}, &quot;edges&quot;: [[&quot;A&quot;, &quot;B&quot;, 4], [&quot;A&quot;, &quot;C&quot;, 2], [&quot;C&quot;, &quot;B&quot;, 1], [&quot;B&quot;, &quot;D&quot;, 10], [&quot;C&quot;, &quot;E&quot;, 3], [&quot;E&quot;, &quot;D&quot;, 4], [&quot;D&quot;, &quot;F&quot;, 11], [&quot;E&quot;, &quot;F&quot;, 9]], &quot;dir&quot;: true}" data-o="{&quot;hlE&quot;: [&quot;A-C&quot;, &quot;C-B&quot;, &quot;C-E&quot;, &quot;E-D&quot;, &quot;E-F&quot;]}"></div>
+</details></div>
+<div class="q"><h4><span class="tag" style="background:var(--ink);color:var(--bg)">KOD</span> S6 · Topolojik sıralama — 25p (son finalde çıktı)</h4>
+<p>Yönlü bir çizgenin düğümlerini topolojik sırayla bir listede döndüren metodu yazın. Döngü varsa <code>null</code> döndürsün. Aşağıdaki <code>Graph</code> metotları hazır:</p>
+<pre class="mono">Vertex&lt;T&gt; findVertexIndegreeZero()  // giriş derecesi 0 olan bir düğüm (yoksa null)
+Graph&lt;T&gt;  copyGraph()               // çizgenin kopyası
+boolean   checkCycle()              // döngü varsa true
+int       count()                   // düğüm sayısı</pre>
+<pre class="mono">public static &lt;T&gt; List&lt;T&gt; topoSort(Graph&lt;T&gt; g)</pre>
+<details><summary>Çözümü göster</summary>
+<p><b>Fikir:</b> Giriş derecesi 0 olan bir düğüm seç, sıraya ekle, çizgeden çıkar; çıkan kenarları da onunla gittiği için komşularının giriş derecesi düşer. Asıl çizge bozulmasın diye kopya üzerinde çalış.</p><script type="text/x-ann" data-t="Deneme 2 · S6 · topoSort">
+## TOPOLOJİK SIRALAMA · topoSort() @@ Giriş derecesi 0 olanı al, sil, tekrarla.
+public static <T> List<T> topoSort(Graph<T> g) { @@ Çizgeyi alır, düğüm değerlerini sırayla döndürür.
+    if (g.checkCycle()) return null; @@ Döngü varsa topolojik sıra tanımsız.
+    Graph<T> kopya = g.copyGraph(); @@ Silme işlemleri asıl çizgeyi bozmasın: kopyada çalış.
+    List<T> sira = new ArrayList<>(); @@ Sonuç listesi.
+    while (kopya.count() > 0) { @@ Kopyada düğüm kaldığı sürece...
+        Vertex<T> v = kopya.findVertexIndegreeZero(); @@ ...kendisine kenar gelmeyen bir düğüm bul.
+        sira.add(v.value); @@ Onu sıraya ekle (önkoşulu kalmadı).
+        kopya.vertices.remove(v); @@ Düğümü çıkar; çıkan kenarları v.edges içinde olduğu için onlar da gider.
+    } @@ Döngü sonu.
+    return sira; @@ Topolojik sıra.
+} @@ Slayttaki çizgede sonuç: 2, 0, 1, 3, 4, 6, 5.
+</script>
+</details></div>
+
+</div>
+<div class="pane" data-label="Deneme 3">
+<p class="legend">Önce soruyu süre tutarak kâğıtta çöz, sonra “Çözümü göster”e tıkla. Kod çözümlerinde her satırın yanında açıklaması var; kodların hepsi Java ile derlenip test edildi.</p>
+<details class="box"><summary><b>Sınavda verilen sınıflar</b> (bütün denemelerde aynı; kurucular gösterilmedi)</summary>
+<pre class="mono" style="font-size:13px;white-space:pre-wrap">class BTNode&lt;T&gt; {            // ikili ağaç / AVL düğümü
+    T value; BTNode&lt;T&gt; left, right;
+}
+class HNode {                  // Huffman düğümü; yapraklarda value = harf
+    String value; int frequency; HNode left, right;
+}
+class HashEntry&lt;T&gt; {
+    T value; boolean isActive; // isActive == false ise değer silinmiştir
+}
+class Edge&lt;T&gt;   { Vertex&lt;T&gt; from, to; int weight; }
+class Vertex&lt;T&gt; { T value; List&lt;Edge&lt;T&gt;&gt; edges; }      // çıkan kenarlar
+class Graph&lt;T&gt;  { List&lt;Vertex&lt;T&gt;&gt; vertices;
+                 Vertex&lt;T&gt; getVertex(T value); }         // değeri verilen düğümü döndürür
+
+// Hocanın bağlı liste çizgesi (Final 2012 / 2014 tarzı)
+class Vertex { int vertexId; Vertex nextVertex; Edge edgeLink; }
+class Edge   { int vertexId; int weight; Edge nextEdge; }</pre></details><p><b>Süre 100 dk · 6 soru · Kod 50p · Uygulama 50p</b></p>
+<div class="q"><h4><span class="tag" style="background:var(--acc);color:#111">UYGULAMA</span> S1 · Çizge — 20p</h4>
+<p>Aşağıdaki yönsüz ağırlıklı çizge için:</p><div class="graph" data-g="{&quot;nodes&quot;: {&quot;A&quot;: [50, 60], &quot;B&quot;: [230, 60], &quot;C&quot;: [420, 60], &quot;D&quot;: [140, 190], &quot;E&quot;: [330, 190], &quot;F&quot;: [220, 310], &quot;G&quot;: [440, 310]}, &quot;edges&quot;: [[&quot;A&quot;, &quot;B&quot;, 7], [&quot;A&quot;, &quot;D&quot;, 5], [&quot;B&quot;, &quot;C&quot;, 8], [&quot;B&quot;, &quot;D&quot;, 9], [&quot;B&quot;, &quot;E&quot;, 7], [&quot;C&quot;, &quot;E&quot;, 5], [&quot;D&quot;, &quot;E&quot;, 15], [&quot;D&quot;, &quot;F&quot;, 6], [&quot;E&quot;, &quot;F&quot;, 8], [&quot;E&quot;, &quot;G&quot;, 9], [&quot;F&quot;, &quot;G&quot;, 11]], &quot;dir&quot;: false}" data-o="{}"></div>
+<p>(a) <b>A</b>'dan başlayarak BFS ve DFS sırasını yazın (komşular alfabetik). (b) Kruskal ile minimum açılım ağacını ve toplam ağırlığını bulun.</p>
+<details><summary>Çözümü göster</summary>
+<p>(a) <b>BFS:</b> A → B, D → C, E (B'den) → F (D'den) → G (E'den): <b>A, B, D, C, E, F, G</b><br>
+<b>DFS:</b> A → B → C → E → D → F → G (her düğümde alfabetik ilk gezilmemiş komşu): <b>A, B, C, E, D, F, G</b></p>
+<table class="t"><tr><th>Kenar</th><th>Ağırlık</th><th>Karar</th></tr>
+<tr><td>A–D</td><td>5</td><td>✓</td></tr><tr><td>C–E</td><td>5</td><td>✓</td></tr><tr><td>D–F</td><td>6</td><td>✓</td></tr>
+<tr><td>A–B</td><td>7</td><td>✓</td></tr><tr><td>B–E</td><td>7</td><td>✓</td></tr><tr><td>B–C</td><td>8</td><td>✗ döngü (B–E–C)</td></tr>
+<tr><td>E–F</td><td>8</td><td>✗ döngü</td></tr><tr><td>B–D</td><td>9</td><td>✗ döngü</td></tr><tr><td>E–G</td><td>9</td><td>✓ (6. kenar, bitti)</td></tr></table>
+<p>Toplam: 5 + 5 + 6 + 7 + 7 + 9 = <b>39</b></p>
+<div class="graph" data-g="{&quot;nodes&quot;: {&quot;A&quot;: [50, 60], &quot;B&quot;: [230, 60], &quot;C&quot;: [420, 60], &quot;D&quot;: [140, 190], &quot;E&quot;: [330, 190], &quot;F&quot;: [220, 310], &quot;G&quot;: [440, 310]}, &quot;edges&quot;: [[&quot;A&quot;, &quot;B&quot;, 7], [&quot;A&quot;, &quot;D&quot;, 5], [&quot;B&quot;, &quot;C&quot;, 8], [&quot;B&quot;, &quot;D&quot;, 9], [&quot;B&quot;, &quot;E&quot;, 7], [&quot;C&quot;, &quot;E&quot;, 5], [&quot;D&quot;, &quot;E&quot;, 15], [&quot;D&quot;, &quot;F&quot;, 6], [&quot;E&quot;, &quot;F&quot;, 8], [&quot;E&quot;, &quot;G&quot;, 9], [&quot;F&quot;, &quot;G&quot;, 11]], &quot;dir&quot;: false}" data-o="{&quot;hlE&quot;: [&quot;A-D&quot;, &quot;C-E&quot;, &quot;D-F&quot;, &quot;A-B&quot;, &quot;B-E&quot;, &quot;E-G&quot;]}"></div>
+</details></div>
+<div class="q"><h4><span class="tag" style="background:var(--ink);color:var(--bg)">KOD</span> S2 · En ağır düğüm — 15p (son finalde çıktı)</h4>
+<p>Aşağıdaki bağlı liste yapısıyla tutulan yönlü çizgede, <b>çıkan kenarlarının ağırlıkları toplamı en büyük</b> olan düğümün id'sini döndüren metodu yazın. Hazır metot yok.</p>
+<pre class="mono">class Vertex { int vertexId; Vertex nextVertex; Edge edgeLink; }
+class Edge   { int vertexId; int weight; Edge nextEdge; }
+
+public static int enAgirVertex(Vertex graph)   // graph: ilk düğüm</pre>
+<details><summary>Çözümü göster</summary>
+<script type="text/x-ann" data-t="Deneme 3 · S2 · enAgirVertex">
+## EN AĞIR DÜĞÜM · enAgirVertex() @@ Her düğümün kenar listesini gezip ağırlıkları topla, en büyüğünü tut.
+public static int enAgirVertex(Vertex graph) { @@ Köşe listesinin başını alır.
+    int enIyiId = -1, enIyiToplam = -1; @@ Şimdiye kadarki en büyük toplam ve sahibi.
+    Vertex v = graph; @@ İlk köşeden başla.
+    while (v != null) { @@ Bütün köşeleri gez.
+        int toplam = 0; @@ Bu köşenin çıkan kenar ağırlıkları toplamı.
+        Edge e = v.edgeLink; @@ Kenar listesinin başı.
+        while (e != null) { @@ Bütün kenarları gez...
+            toplam += e.weight; @@ ...ağırlığı topla...
+            e = e.nextEdge; @@ ...sonraki kenara geç.
+        } @@ İç döngü sonu.
+        if (toplam > enIyiToplam) { @@ Bu köşe şimdiye kadarkilerden ağırsa...
+            enIyiToplam = toplam; @@ ...yeni en büyük toplam...
+            enIyiId = v.vertexId; @@ ...ve sahibi.
+        } @@ if sonu.
+        v = v.nextVertex; @@ Sonraki köşe.
+    } @@ Dış döngü sonu.
+    return enIyiId; @@ Çizge boşsa −1 döner.
+} @@ Out degree (kenar SAYISI) istenirse: toplam += e.weight yerine toplam++.
+</script>
+</details></div>
+<div class="q"><h4><span class="tag" style="background:var(--acc);color:#111">UYGULAMA</span> S3 · Merge sort — 15p</h4>
+<p><b>38 27 43 3 9 82 10</b> dizisini birleştirmeli sıralama (merge sort) ile sıralayın. Bölme ve birleştirme adımlarını gösterin. Son birleştirmede kaç karşılaştırma yapılır?</p>
+<details><summary>Çözümü göster</summary>
+<p>Orta = (0 + 6) / 2 = 3 → sol yarı 4 eleman, sağ yarı 3 eleman.</p>
+<pre class="mono" style="font-size:14px">Böl:        [38 27 43 3 9 82 10]
+          [38 27 43 3]      [9 82 10]
+         [38 27] [43 3]    [9 82] [10]
+        [38][27] [43][3]   [9][82] [10]
+Birleştir:
+         [27 38] [3 43]    [9 82] [10]
+          [3 27 38 43]      [9 10 82]
+            [3 9 10 27 38 43 82]</pre>
+<p><b>Son birleştirme:</b> [3 27 38 43] + [9 10 82]</p>
+<table class="t"><tr><th>#</th><th>Karşılaştırma</th><th>Yazılan</th></tr><tr><td>1</td><td>3 ≤ 9</td><td>3</td></tr><tr><td>2</td><td>27 &gt; 9</td><td>9</td></tr><tr><td>3</td><td>27 &gt; 10</td><td>10</td></tr><tr><td>4</td><td>27 ≤ 82</td><td>27</td></tr><tr><td>5</td><td>38 ≤ 82</td><td>38</td></tr><tr><td>6</td><td>43 ≤ 82</td><td>43</td></tr><tr><td>—</td><td>sol bitti, kalan kopyalanır</td><td>82</td></tr></table>
+<p><b>6 karşılaştırma</b> (en fazla n − 1 = 6 olabilirdi).</p>
+</details></div>
+<div class="q"><h4><span class="tag" style="background:var(--ink);color:var(--bg)">KOD</span> S4 · Hash: ara ve sil — 15p</h4>
+<p>Doğrusal erişim kullanılan bir <code>HashEntry</code> dizisinde (a) bir değeri arayıp konumunu, yoksa −1 döndüren, (b) değeri <b>isActive = false</b> yaparak silen metotları yazın. Özet: <code>Math.abs(x.hashCode()) % dizi.length</code></p>
+<pre class="mono">public static &lt;T&gt; int ara(HashEntry&lt;T&gt;[] dizi, T aranacak)
+public static &lt;T&gt; boolean sil(HashEntry&lt;T&gt;[] dizi, T silinecek)</pre>
+<details><summary>Çözümü göster</summary>
+<script type="text/x-ann" data-t="Deneme 3 · S4 · ara, sil">
+## ARA · ara() @@ h'den başla; boş kutuya gelene ya da tabloyu bir tur dönene kadar sırayla bak.
+public static <T> int ara(HashEntry<T>[] dizi, T aranacak) { @@ Dizi ve aranan değer.
+    int n = dizi.length; @@ Tablo boyutu.
+    int h = Math.abs(aranacak.hashCode()) % n; @@ Asıl konum (hashCode negatif olabilir, abs alınır).
+    int i = h; @@ Bakılacak kutu.
+    do { @@ En az bir kez bak.
+        if (dizi[i] == null) return -1; @@ Boş kutu: zincir burada biter, değer yok.
+        if (dizi[i].isActive && dizi[i].value.equals(aranacak)) return i; @@ Aktif ve eşitse bulundu. (Silinmişse atlanır.)
+        i = (i + 1) % n; @@ Sonraki kutu; sona gelince başa döner.
+    } while (i != h); @@ Bir tur dönüp başa geldiysek dur.
+    return -1; @@ Tablo dolu ve değer yok.
+} @@ Nesneler için == değil equals kullanılır.
+## SİL · sil() @@ Kutuyu boşaltma; isActive = false yap ki aramalar zinciri koparmasın.
+public static <T> boolean sil(HashEntry<T>[] dizi, T silinecek) { @@ Silindiyse true döndürür.
+    int k = ara(dizi, silinecek); @@ Önce yerini bul.
+    if (k == -1) return false; @@ Yoksa silinecek bir şey yok.
+    dizi[k].isActive = false; @@ Tembel silme: değer durur, silinmiş sayılır.
+    return true; @@ Silindi.
+} @@ dizi[k] = null yapılsaydı, arkasındaki değerler aranırken bulunamazdı.
+</script>
+</details></div>
+<div class="q"><h4><span class="tag" style="background:var(--acc);color:#111">UYGULAMA</span> S5 · Huffman — 15p</h4>
+<p><b>KARAKARTAL</b> kelimesi için harf frekanslarını çıkarın, Huffman ağacını oluşturun (eşitlikte alfabede önce gelen harfi içeren ağaç önce seçilir), her harfin kodunu ve kelimenin kodlanmış hâlini yazın. 8 bitlik kodlamaya göre kaç bit kazanılır?</p>
+<details><summary>Çözümü göster</summary>
+<p>Frekanslar: <b>A 4 · K 2 · R 2 · L 1 · T 1</b> (toplam 10)</p>
+<table class="t"><tr><th>Adım</th><th>Birleşen</th><th>Yeni</th></tr><tr><td>1</td><td>L 1 + T 1</td><td>2</td></tr><tr><td>2</td><td>K 2 + [LT] 2 (eşit; K alfabede önce)</td><td>4</td></tr><tr><td>3</td><td>R 2 + A 4</td><td>6</td></tr><tr><td>4</td><td>[KLT] 4 + [RA] 6</td><td>10 (kök)</td></tr></table>
+<div class="tree" data-t="10(4(K:2,2(L:1,T:1)),6(R:2,A:4))"></div>
+<table class="t"><tr><th>Harf</th><th>A</th><th>K</th><th>R</th><th>L</th><th>T</th></tr><tr><th>Kod</th><td class="mono">11</td><td class="mono">00</td><td class="mono">10</td><td class="mono">010</td><td class="mono">011</td></tr></table>
+<p>KARAKARTAL → 00 11 10 11 00 11 10 011 11 010 = <b class="mono">0011101100111001111010</b> (22 bit)</p>
+<p>8 bitle 10 × 8 = 80 bit → <b>58 bit kazanç</b> (yaklaşık %27'sine indi).</p>
+</details></div>
+<div class="q"><h4><span class="tag" style="background:var(--ink);color:var(--bg)">KOD</span> S6 · Huffman ile kodlayan metot — 20p (Final 2012-1d)</h4>
+<p>Daha önce oluşturulmuş Huffman ağacını kullanarak verilen metni 0/1 dizgesine çeviren metodu yazın. Metinde ağaçta olmayan bir harf varsa <code>null</code> döndürsün.</p>
+<pre class="mono">public static String encode(HNode root, String text)</pre>
+<details><summary>Çözümü göster</summary>
+<p><b>Fikir:</b> Her harf için kökten o harfin yaprağına giden yolu özyinelemeyle bul: sola inerken yola 0, sağa inerken 1 ekle.</p><script type="text/x-ann" data-t="Deneme 3 · S6 · encode">
+## HUFFMAN KODLAMA · encode() @@ Her harfin kodunu bulup arka arkaya ekler.
+public static String encode(HNode root, String text) { @@ Ağacın kökü ve kodlanacak metin.
+    StringBuilder sonuc = new StringBuilder(); @@ Kodları biriktir.
+    for (int i = 0; i < text.length(); i++) { @@ Metnin her harfi için...
+        String kod = kodBul(root, String.valueOf(text.charAt(i)), ""); @@ ...kökten o harfe giden yolu bul.
+        if (kod == null) return null; @@ Harf ağaçta yoksa kodlanamaz.
+        sonuc.append(kod); @@ Kodu sonuca ekle.
+    } @@ for sonu.
+    return sonuc.toString(); @@ Kodlanmış metin.
+} @@ Metodun sonu.
+## YOL BUL · kodBul() @@ Özyinelemeli: harf hangi yapraktaysa oraya giden 0/1 yolunu döndürür.
+private static String kodBul(HNode n, String harf, String yol) { @@ yol: köke kadar biriken bitler.
+    if (n == null) return null; @@ Boş dal: burada değil.
+    if (n.left == null && n.right == null) @@ Yapraktaysak...
+        return n.value.equals(harf) ? yol : null; @@ ...aradığımız harfse yolu döndür, değilse null.
+    String sol = kodBul(n.left, harf, yol + "0"); @@ Önce sol alt ağaçta ara (yola 0 ekle).
+    if (sol != null) return sol; @@ Solda bulunduysa döndür.
+    return kodBul(n.right, harf, yol + "1"); @@ Yoksa sağ alt ağaçta ara (yola 1 ekle).
+} @@ Örnek: KARAKARTAL → 0011101100111001111010.
+</script>
+</details></div>
+
+</div>
+</section>
 </main>
 </div>
 
@@ -3005,7 +3472,8 @@ svg .ex{stroke:var(--bad);stroke-width:2;stroke-dasharray:6 5;opacity:.7}svg .ec
 svg .wl rect{fill:var(--bg);stroke:var(--plane);stroke-width:1.5}svg .wl text{font:600 13px "JetBrains Mono",monospace;fill:var(--ink)}svg .wl.eh rect{fill:var(--acc);stroke:var(--ink)}svg .wl.eh text{fill:#111}svg .wl.ex text{fill:var(--bad)}
 svg .nn{fill:var(--bg);stroke:var(--ink);stroke-width:2.2}svg .nh{fill:var(--acc);stroke:var(--ink);stroke-width:2.2}svg .nd{fill:var(--ink);stroke:var(--ink);stroke-width:2.2}svg .nc{fill:var(--acc);stroke:var(--bad);stroke-width:4}
 svg text.t{font:600 14px "JetBrains Mono",monospace;fill:var(--ink)}svg text.t.nd{fill:var(--bg)}
-svg text.t,.wl text,svg text.gl{stroke:none}svg text.t.nc,svg text.t.nh{fill:#111}svg text.gl{font:600 12px "JetBrains Mono",monospace;fill:var(--bad)}
+svg text.t,.wl text{stroke:none}
+svg text.gl{stroke:var(--bg);stroke-width:4px;paint-order:stroke;stroke-linejoin:round}svg text.t.nc,svg text.t.nh{fill:#111}svg text.gl{font:600 12px "JetBrains Mono",monospace;fill:var(--bad)}
 svg marker path{fill:var(--ink)}
 .stp{border:2px solid var(--ink);border-radius:8px;margin:18px 0 26px;overflow:hidden;outline:none}
 .stp:focus-visible{box-shadow:0 0 0 3px var(--acc)}
@@ -3092,7 +3560,9 @@ const treeSVG=(spec,o={})=>{
 for(const el of document.querySelectorAll('.tree')){el.innerHTML=treeSVG(el.dataset.t,{hl:(el.dataset.hl||'').split('|'),bad:(el.dataset.bad||'').split('|'),edge:!!el.dataset.edge});}
 
 /* graph drawings */
+let __arw=0;
 const graphSVG=(G,o={})=>{
+  const aid='arw'+(++__arw);
   const N=G.nodes;const xs=Object.values(N).map(p=>p[0]),ys=Object.values(N).map(p=>p[1]);
   const pad=46,minX=Math.min(...xs)-pad,minY=Math.min(...ys)-pad,W=Math.max(...xs)-minX+pad,H=Math.max(...ys)-minY+pad+(o.lab?14:0);
   const key=(a,b)=>`${a}-${b}`,has=(set,a,b)=>set.has(key(a,b))||(!G.dir&&set.has(key(b,a)));
@@ -3103,13 +3573,13 @@ const graphSVG=(G,o={})=>{
     const sx=x1+dx/L*ra,sy=y1+dy/L*ra,ex=x2-dx/L*rb,ey=y2-dy/L*rb;
     const c=has(hlE,a,b)?'eh':has(cur2,a,b)?'ec':has(badE,a,b)?'ex':'en';
     if(c==='eh')el+=`<line class="eh0" x1="${sx}" y1="${sy}" x2="${ex}" y2="${ey}"/>`;
-    el+=`<line class="${c}" x1="${sx}" y1="${sy}" x2="${ex}" y2="${ey}"${G.dir?' marker-end="url(#arw)"':''}/>`;
+    el+=`<line class="${c}" x1="${sx}" y1="${sy}" x2="${ex}" y2="${ey}"${G.dir?' marker-end="url(#'+aid+')"':''}/>`;
     if(w!==null&&w!==undefined){const mx=(x1+x2)/2,my=(y1+y2)/2;const t=String(w);wl+=`<g class="wl ${c}"><rect x="${mx-t.length*4.5-6}" y="${my-11}" width="${t.length*9+12}" height="22" rx="5"/><text x="${mx}" y="${my+5}" text-anchor="middle">${t}</text></g>`;}}
   for(const [id,[x,y]] of Object.entries(N)){const c=o.cur===id?'nc':dn.has(id)?'nd':hlN.has(id)?'nh':'nn';const r=rOf(id);
     nd+=id.length<=2?`<circle class="${c}" cx="${x}" cy="${y}" r="${r}"/>`:`<rect class="${c}" x="${x-r-4}" y="${y-17}" width="${2*r+8}" height="34" rx="17"/>`;
     nd+=`<text class="t ${c}" x="${x}" y="${y+5}" text-anchor="middle">${esc(id)}</text>`;
     if(o.lab&&o.lab[id]!==undefined)nd+=`<text class="gl" x="${x}" y="${y+(id.length<=2?r:17)+17}" text-anchor="middle">${esc(o.lab[id])}</text>`;}
-  return `<svg viewBox="${minX} ${minY} ${W} ${H}" width="${W}" role="img" aria-label="Çizge çizimi"><defs><marker id="arw" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker></defs>${el}${wl}${nd}</svg>`;
+  return `<svg viewBox="${minX} ${minY} ${W} ${H}" width="${W}" role="img" aria-label="Çizge çizimi"><defs><marker id="${aid}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker></defs>${el}${wl}${nd}</svg>`;
 };
 for(const el of document.querySelectorAll('.graph')){try{el.innerHTML=graphSVG(JSON.parse(el.dataset.g),JSON.parse(el.dataset.o||'{}'));}catch(e){el.textContent='';}}
 
